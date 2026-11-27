@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>offtopic</title>
+<meta name="description" content="offtopic. Luoghi e luce, una foto alla volta. Fotografie di Gabriel.">
+<meta property="og:title" content="offtopic">
+<meta property="og:description" content="Luoghi e luce, una foto alla volta.">
+<meta property="og:image" content="https://gabbophoto.github.io/offtopic/img/p048.jpg">
+<meta property="og:url" content="https://gabbophoto.github.io/offtopic/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300&family=Inter+Tight:wght@400;500&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+[hidden]{display:none!important}
+img{max-width:100%}
+
+/* Layout: una rivista notturna. Copertina a tutta pagina, poi una foto per "pagina" con didascalia minima, archivio a griglia. Unico tema scuro, per scelta. */
+:root{
+  --bg:#0b0b0a;
+  --surface:#151412;
+  --fg:#ece8e1;
+  --muted:#8d877c;
+  --line:#2a2824;
+  --accent:#e0a13c;      /* ambra presa dai tramonti delle foto */
+  --display:"Fraunces", "Iowan Old Style", Georgia, serif;
+  --text:"Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--text);font-size:15px;line-height:1.55;margin:0;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.inner{max-width:1200px;margin:0 auto}
+
+/* barra */
+header.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.bar .inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+.logo{font-family:var(--display);font-weight:500;font-size:22px;letter-spacing:-.01em;text-decoration:none}
+.logo span{color:var(--accent)}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{font-size:12px;text-transform:uppercase;letter-spacing:.14em;text-decoration:none;color:var(--muted);padding-block:4px;border-bottom:1px solid transparent}
+nav a:hover,nav a:focus-visible,nav a[aria-current="page"]{color:var(--fg);border-color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* copertina */
+.cover{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:end;padding-block:clamp(28px,6vw,72px)}
+.cover figure{margin:0}
+.cover img{display:block;width:auto;max-width:100%;height:auto;max-height:80vh}
+.cover-text{display:flex;flex-direction:column;gap:20px;padding-bottom:8px}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.cover h1{font-family:var(--display);font-weight:300;font-size:clamp(56px,9vw,128px);line-height:.9;letter-spacing:-.035em;margin:0}
+.cover h1 em{font-style:italic;color:var(--accent)}
+.cover p{color:var(--muted);max-width:34ch;margin:0;font-size:16px}
+.cover .rule{height:1px;background:var(--line);width:100%}
+.cover .cap{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+
+/* feed */
+.section-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-top:1px solid var(--line);padding-block:18px 0}
+.section-head h2{font-family:var(--display);font-weight:300;font-size:28px;margin:0;letter-spacing:-.01em}
+.section-head .count{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.1em}
+.feed{display:flex;flex-direction:column;gap:clamp(72px,12vw,160px);padding-block:clamp(48px,8vw,96px) clamp(72px,10vw,140px)}
+.plate{margin:0;display:flex;flex-direction:column;gap:16px}
+.plate img{display:block;max-width:100%;height:auto;max-height:86vh;width:auto;margin:0 auto}
+.plate.l img{width:100%;max-height:none}
+.plate.p{align-items:center}
+.plate figcaption{width:100%;max-width:var(--w,100%);display:flex;justify-content:space-between;gap:16px;align-items:baseline;border-top:1px solid var(--line);padding-top:12px}
+.num{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--accent);white-space:nowrap}
+.place{font-family:var(--display);font-size:20px;font-weight:300;font-style:italic}
+.place.todo{color:var(--muted)}
+.when{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.cap-left{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;min-width:0}
+
+/* archivio */
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding-block:28px 96px}
+.grid a{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;background:var(--surface)}
+.grid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease,opacity .3s}
+.grid a:hover img{transform:scale(1.03);opacity:.85}
+.grid .tag{position:absolute;left:10px;bottom:8px;font-family:var(--mono);font-size:11px;color:#fff;letter-spacing:.1em;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+
+/* storie */
+.stories{padding-block:40px 120px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.stories img{width:100%;display:block}
+.stories h3{font-family:var(--display);font-weight:300;font-size:clamp(32px,4.5vw,54px);line-height:1.02;letter-spacing:-.02em;margin:10px 0 16px;text-wrap:balance}
+.stories p{color:var(--muted);max-width:48ch;margin:0 0 14px}
+.badge{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--line);padding:4px 8px;color:var(--muted)}
+
+/* serie */
+.series{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.5vw,32px);padding-block:32px clamp(72px,10vw,140px)}
+.serie-card{display:flex;flex-direction:column;gap:14px;text-decoration:none}
+.serie-card:first-child{grid-column:1/-1}
+.serie-card:first-child .ph{aspect-ratio:21/9}
+.serie-card .ph{aspect-ratio:4/3;overflow:hidden;background:var(--surface)}
+.serie-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s ease}
+.serie-card:hover img{transform:scale(1.03)}
+.serie-card h3{font-family:var(--display);font-weight:300;font-size:clamp(28px,3vw,40px);letter-spacing:-.02em;margin:0;line-height:1}
+.serie-card:hover h3{color:var(--accent)}
+.serie-card p{margin:0;color:var(--muted);font-size:14px;max-width:36ch}
+.serie-meta{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:10px}
+.serie-head{display:grid;gap:14px;padding-block:clamp(40px,7vw,88px) 0;max-width:760px}
+.serie-head h2{font-family:var(--display);font-weight:300;font-size:clamp(48px,8vw,104px);line-height:.92;letter-spacing:-.035em;margin:0}
+.serie-head p{margin:0;color:var(--muted);font-size:16px;max-width:44ch}
+.back{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--fg)}
+.next{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding-block:24px 96px}
+.next a{text-decoration:none;font-family:var(--display);font-size:24px;font-weight:300}
+.next a:hover{color:var(--accent)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding-top:20px}
+.chips button{font:inherit;font-size:12px;letter-spacing:.08em;background:transparent;color:var(--muted);border:1px solid var(--line);padding:6px 12px;border-radius:999px;cursor:pointer}
+.chips button[aria-pressed="true"]{color:var(--bg);background:var(--fg);border-color:var(--fg)}
+@media (max-width:760px){.series{grid-template-columns:minmax(0,1fr)}.serie-card .ph{aspect-ratio:4/3}}
+
+/* schermo intero */
+.lb{position:fixed;inset:0;z-index:50;background:#050505;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:calc(env(safe-area-inset-top,0px) + 8px) max(12px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 14px) max(12px,env(safe-area-inset-left,0px))}
+.lb[hidden]{display:none!important}
+.lb-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.lb-stage{display:flex;align-items:center;justify-content:center;min-height:0;position:relative}
+.lb-stage img{max-width:100%;max-height:100%;object-fit:contain;display:block;user-select:none}
+.lb-cap{display:flex;justify-content:space-between;gap:16px;align-items:baseline;max-width:1200px;width:100%;margin:0 auto;border-top:1px solid var(--line);padding-top:10px}
+.lb button{font:inherit;background:transparent;color:var(--fg);border:0;cursor:pointer;padding:10px;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.lb button:hover{color:var(--accent)}
+.lb .arrow{position:absolute;top:50%;transform:translateY(-50%);font-size:28px;font-family:var(--display);padding:16px;opacity:.7}
+.lb .prev{left:0}.lb .next-b{right:0}
+.plate img,.grid a{cursor:zoom-in}
+/* info */
+.info{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);padding-block:40px 120px;align-items:start}
+.info img{width:100%;display:block}
+.info h2{font-family:var(--display);font-weight:300;font-size:clamp(40px,6vw,72px);line-height:.95;letter-spacing:-.03em;margin:12px 0 20px}
+.info p{color:var(--muted);max-width:52ch;margin:0 0 14px;font-size:16px}
+@media (max-width:760px){.info{grid-template-columns:minmax(0,1fr)}.lb .arrow{display:none}}
+
+footer{border-top:1px solid var(--line)}
+footer .inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:28px;color:var(--muted);font-size:12px}
+footer .logo{font-size:16px}
+
+.view[hidden]{display:none!important}
+
+@media (max-width:760px){
+  .cover{grid-template-columns:minmax(0,1fr)}
+  .cover-text{order:-1}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stories{grid-template-columns:minmax(0,1fr)}
+  .plate figcaption{flex-direction:column;gap:6px}
+  nav{gap:14px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+
+<header class="bar wrap">
+  <div class="inner">
+    <a class="logo" href="#">off<span>topic</span></a>
+    <nav aria-label="Sezioni">
+      <a href="#" data-nav="home">Foto</a>
+      <a href="#archivio" data-nav="archivio">Archivio</a>
+      <a href="#storie" data-nav="storie">Storie</a>
+      <a href="#info" data-nav="info">Info</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- FOTO: copertina + elenco delle serie -->
+  <section class="view" id="v-home">
+    <div class="wrap"><div class="inner">
+      <div class="cover" id="cover"></div>
+      <div class="section-head"><h2>Serie</h2><span class="count" id="count"></span></div>
+      <div class="series" id="series"></div>
+    </div></div>
+  </section>
+
+  <!-- UNA SERIE: le sue foto una alla volta -->
+  <section class="view" id="v-serie" hidden>
+    <div class="wrap"><div class="inner">
+      <div class="serie-head" id="serie-head"></div>
+      <div class="feed" id="feed"></div>
+      <div class="next" id="next"></div>
+    </div></div>
+  </section>
+
+  <!-- ARCHIVIO -->
+  <section class="view" id="v-archivio" hidden>
+    <div class="wrap"><div class="inner">
+      <div class="section-head" style="border-top:0;padding-top:40px"><h2>Archivio</h2><span class="count" id="count2"></span></div>
+      <div class="chips" id="chips" role="group" aria-label="Filtra per serie"></div>
+      <div class="grid" id="grid"></div>
+    </div></div>
+  </section>
+
+  <!-- STORIE: sezione di esempio, per mostrare dove andranno i testi -->
+  <section class="view" id="v-storie" hidden>
+    <div class="wrap"><div class="inner">
+      <div class="section-head" style="border-top:0;padding-top:40px"><h2>Storie</h2><span class="count">0 storie</span></div>
+      <article class="stories">
+        <img src="img/p005.jpg" alt="Creste di montagna in controluce su un cielo arancione">
+        <div>
+          <span class="kicker">In arrivo</span>
+          <h3>Alcune foto hanno una storia. Prima o poi la racconteremo.</h3>
+          <p>Qui usciranno, ogni tanto, dei racconti più lunghi: un viaggio, un posto, una giornata. Intanto le foto sono nelle serie.</p>
+          <p><a href="#">Guarda le serie →</a></p>
+        </div>
+      </article>
+    </div></div>
+  </section>
+  <!-- INFO -->
+  <section class="view" id="v-info" hidden>
+    <div class="wrap"><div class="inner">
+      <div class="info">
+        <img src="img/p192.jpg" alt="Guglie dolomitiche sopra un prato con abeti" loading="lazy">
+        <div>
+          <span class="badge">Testo di prova, da scrivere insieme</span>
+          <h2>Sono Gabriel.<br>Fotografo quando cammino.</h2>
+          <p>Qui due o tre righe su di te, scritte una volta sola: chi sei, dove scatti, perché offtopic. Oppure niente, e la pagina sparisce dal menu.</p>
+          <p>In fondo può starci un contatto, per esempio una mail o Instagram.</p>
+        </div>
+      </div>
+    </div></div>
+  </section>
+</main>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Foto a schermo intero">
+  <div class="lb-top"><span class="num" id="lb-pos"></span><button type="button" id="lb-close">Chiudi ✕</button></div>
+  <div class="lb-stage" id="lb-stage">
+    <button type="button" class="arrow prev" id="lb-prev" aria-label="Foto precedente">←</button>
+    <img id="lb-img" alt="">
+    <button type="button" class="arrow next-b" id="lb-next" aria-label="Foto successiva">→</button>
+  </div>
+  <div class="lb-cap" id="lb-cap"></div>
+</div>
+
+<footer class="wrap">
+  <div class="inner">
+    <span class="logo">off<span>topic</span></span>
+    <span>Fotografie di Gabriel</span>
+  </div>
+</footer>
+
+<script>
+/* Le serie. Una nuova serie è una riga qui. */
+const SERIES = [
+  {id:"quota",       titolo:"Quota",       sotto:"Dolomiti e dintorni, nelle ore in cui la luce è bassa.", cover:"p095"},
+  {id:"selvatico",   titolo:"Selvatico",   sotto:"Chi abita la montagna e non si fa vedere spesso.",       cover:"p105"},
+  {id:"bianco",      titolo:"Bianco",      sotto:"Neve, silenzio e un ermellino.",                         cover:"p118"},
+  {id:"controluce",  titolo:"Controluce",  sotto:"Quando il sole sta dentro la foto.",                     cover:"p023"},
+  {id:"da-vicino",   titolo:"Da vicino",   sotto:"Le cose piccole che si vedono solo fermandosi.",         cover:"p195"},
+  {id:"sud",         titolo:"Sud",         sotto:"Creta: palme, pietra calda e mare d'agosto.",                   cover:"p048"},
+  {id:"fuori-quota", titolo:"Fuori quota", sotto:"Le volte che sono sceso in città.",                      cover:"p190"},
+];
+/* Ogni foto è una riga qui: numero, file, serie, luogo, data (anno-mese), orientamento. */
+const PHOTOS = [
+  {n:163, file:"p034", serie:"quota", luogo:"", data:"2025-12", o:"p"},
+  {n:165, file:"p036", serie:"quota", luogo:"", data:"2025-12", o:"p"},
+  {n:166, file:"p038", serie:"quota", luogo:"", data:"2025-12", o:"l"},
+  {n:64, file:"p095", serie:"quota", luogo:"", data:"2024-08", o:"p"},
+  {n:68, file:"p099", serie:"quota", luogo:"", data:"2024-08", o:"p"},
+  {n:84, file:"p111", serie:"quota", luogo:"", data:"2025-01", o:"p"},
+  {n:85, file:"p112", serie:"quota", luogo:"", data:"2025-01", o:"p"},
+  {n:123, file:"p155", serie:"quota", luogo:"", data:"2025-07", o:"p"},
+  {n:126, file:"p159", serie:"quota", luogo:"", data:"2025-07", o:"p"},
+  {n:45, file:"p076", serie:"quota", luogo:"", data:"2024-05", o:"p"},
+  {n:182, file:"p010", serie:"quota", luogo:"", data:"", o:"p"},
+  {n:197, file:"p188", serie:"quota", luogo:"", data:"", o:"p"},
+  {n:209, file:"p201", serie:"quota", luogo:"", data:"", o:"p"},
+  {n:219, file:"p225", serie:"quota", luogo:"", data:"", o:"p"},
+  {n:223, file:"p229", serie:"quota", luogo:"", data:"", o:"p"},
+  {n:225, file:"p231", serie:"quota", luogo:"", data:"", o:"p"},
+  {n:201, file:"p192", serie:"quota", luogo:"", data:"", o:"p"},
+  {n:156, file:"p218", serie:"quota", luogo:"", data:"2025-08", o:"p"},
+  {n:160, file:"p031", serie:"bianco", luogo:"", data:"2025-12", o:"p"},
+  {n:167, file:"p040", serie:"bianco", luogo:"", data:"2026-01", o:"l"},
+  {n:168, file:"p041", serie:"bianco", luogo:"", data:"2026-01", o:"p"},
+  {n:169, file:"p042", serie:"bianco", luogo:"", data:"2026-01", o:"p"},
+  {n:170, file:"p043", serie:"bianco", luogo:"", data:"2026-01", o:"l"},
+  {n:171, file:"p045", serie:"bianco", luogo:"", data:"2026-01", o:"l"},
+  {n:86, file:"p113", serie:"bianco", luogo:"", data:"2025-01", o:"l"},
+  {n:90, file:"p117", serie:"bianco", luogo:"", data:"2025-01", o:"l"},
+  {n:91, file:"p118", serie:"bianco", luogo:"", data:"2025-01", o:"l"},
+  {n:92, file:"p119", serie:"bianco", luogo:"", data:"2025-01", o:"l"},
+  {n:94, file:"p121", serie:"bianco", luogo:"", data:"2025-01", o:"l"},
+  {n:95, file:"p122", serie:"bianco", luogo:"", data:"2025-01", o:"l"},
+  {n:101, file:"p128", serie:"bianco", luogo:"", data:"2025-03", o:"l"},
+  {n:102, file:"p130", serie:"bianco", luogo:"", data:"2025-03", o:"l"},
+  {n:177, file:"p005", serie:"controluce", luogo:"", data:"", o:"l"},
+  {n:181, file:"p009", serie:"controluce", luogo:"", data:"", o:"l"},
+  {n:133, file:"p023", serie:"controluce", luogo:"", data:"2025-08", o:"p"},
+  {n:134, file:"p024", serie:"controluce", luogo:"", data:"2025-08", o:"p"},
+  {n:57, file:"p089", serie:"controluce", luogo:"", data:"2024-07", o:"l"},
+  {n:58, file:"p090", serie:"controluce", luogo:"", data:"2024-07", o:"l"},
+  {n:66, file:"p097", serie:"controluce", luogo:"", data:"2024-08", o:"p"},
+  {n:71, file:"p104", serie:"controluce", luogo:"", data:"2024-08", o:"l"},
+  {n:147, file:"p166", serie:"controluce", luogo:"", data:"2025-08", o:"l"},
+  {n:148, file:"p167", serie:"controluce", luogo:"", data:"2025-08", o:"p"},
+  {n:151, file:"p171", serie:"controluce", luogo:"", data:"2025-08", o:"p"},
+  {n:152, file:"p172", serie:"controluce", luogo:"", data:"2025-08", o:"p"},
+  {n:154, file:"p174", serie:"controluce", luogo:"", data:"2025-08", o:"l"},
+  {n:203, file:"p194", serie:"controluce", luogo:"", data:"", o:"p"},
+  {n:67, file:"p098", serie:"controluce", luogo:"", data:"2024-08", o:"p"},
+  {n:204, file:"p195", serie:"da-vicino", luogo:"", data:"", o:"p"},
+  {n:135, file:"p026", serie:"da-vicino", luogo:"", data:"2025-08", o:"p"},
+  {n:4, file:"p058", serie:"da-vicino", luogo:"", data:"2023-02", o:"l"},
+  {n:37, file:"p068", serie:"da-vicino", luogo:"", data:"2024-05", o:"l"},
+  {n:49, file:"p080", serie:"da-vicino", luogo:"", data:"2024-07", o:"p"},
+  {n:55, file:"p087", serie:"da-vicino", luogo:"", data:"2024-07", o:"p"},
+  {n:59, file:"p092", serie:"da-vicino", luogo:"", data:"2024-07", o:"l"},
+  {n:60, file:"p093", serie:"da-vicino", luogo:"", data:"2024-07", o:"p"},
+  {n:70, file:"p102", serie:"da-vicino", luogo:"", data:"2024-08", o:"p"},
+  {n:105, file:"p134", serie:"da-vicino", luogo:"", data:"2025-05", o:"p"},
+  {n:107, file:"p137", serie:"da-vicino", luogo:"", data:"2025-06", o:"p"},
+  {n:118, file:"p149", serie:"da-vicino", luogo:"", data:"2025-06", o:"l"},
+  {n:121, file:"p151", serie:"da-vicino", luogo:"", data:"2025-07", o:"p"},
+  {n:124, file:"p156", serie:"da-vicino", luogo:"", data:"2025-07", o:"p"},
+  {n:75, file:"p203", serie:"da-vicino", luogo:"", data:"2024-08", o:"p"},
+  {n:142, file:"p046", serie:"da-vicino", luogo:"", data:"2025-08", o:"p"},
+  {n:14, file:"p044", serie:"selvatico", luogo:"", data:"2023-12", o:"l"},
+  {n:19, file:"p054", serie:"selvatico", luogo:"", data:"2024-03", o:"l"},
+  {n:23, file:"p059", serie:"selvatico", luogo:"", data:"2024-03", o:"l"},
+  {n:5, file:"p064", serie:"selvatico", luogo:"", data:"2023-03", o:"l"},
+  {n:35, file:"p066", serie:"selvatico", luogo:"", data:"2024-05", o:"l"},
+  {n:40, file:"p071", serie:"selvatico", luogo:"", data:"2024-05", o:"l"},
+  {n:44, file:"p075", serie:"selvatico", luogo:"", data:"2024-05", o:"l"},
+  {n:6, file:"p091", serie:"selvatico", luogo:"", data:"2023-04", o:"l"},
+  {n:72, file:"p105", serie:"selvatico", luogo:"", data:"2024-08", o:"l"},
+  {n:82, file:"p108", serie:"selvatico", luogo:"", data:"2024-12", o:"l"},
+  {n:103, file:"p132", serie:"selvatico", luogo:"", data:"2025-04", o:"l"},
+  {n:109, file:"p139", serie:"selvatico", luogo:"", data:"2025-06", o:"l"},
+  {n:116, file:"p147", serie:"selvatico", luogo:"", data:"2025-06", o:"p"},
+  {n:8, file:"p154", serie:"selvatico", luogo:"", data:"2023-09", o:"l"},
+  {n:25, file:"p163", serie:"selvatico", luogo:"", data:"2024-03", o:"l"},
+  {n:11, file:"p165", serie:"selvatico", luogo:"", data:"2023-10", o:"l"},
+  {n:27, file:"p186", serie:"selvatico", luogo:"", data:"2024-03", o:"l"},
+  {n:28, file:"p213", serie:"selvatico", luogo:"", data:"2024-03", o:"l"},
+  {n:13, file:"p235", serie:"selvatico", luogo:"", data:"2023-11", o:"l"},
+  {n:15, file:"p049", serie:"selvatico", luogo:"", data:"2023-12", o:"l"},
+  {n:144, file:"p048", serie:"sud", luogo:"Creta", data:"2025-08", o:"p"},
+  {n:127, file:"p013", serie:"sud", luogo:"Creta", data:"2025-08", o:"p"},
+  {n:128, file:"p014", serie:"sud", luogo:"Creta", data:"2025-08", o:"p"},
+  {n:129, file:"p016", serie:"sud", luogo:"Creta", data:"2025-08", o:"p"},
+  {n:130, file:"p017", serie:"sud", luogo:"Creta", data:"2025-08", o:"l"},
+  {n:159, file:"p025", serie:"sud", luogo:"Creta", data:"2025-10", o:"p"},
+  {n:137, file:"p028", serie:"sud", luogo:"Creta", data:"2025-08", o:"p"},
+  {n:138, file:"p029", serie:"sud", luogo:"Creta", data:"2025-08", o:"p"},
+  {n:139, file:"p030", serie:"sud", luogo:"Creta", data:"2025-08", o:"l"},
+  {n:140, file:"p037", serie:"sud", luogo:"Creta", data:"2025-08", o:"l"},
+  {n:141, file:"p039", serie:"sud", luogo:"Creta", data:"2025-08", o:"l"},
+  {n:143, file:"p047", serie:"sud", luogo:"Creta", data:"2025-08", o:"p"},
+  {n:145, file:"p050", serie:"sud", luogo:"Creta", data:"2025-08", o:"l"},
+  {n:146, file:"p052", serie:"sud", luogo:"Creta", data:"2025-08", o:"p"},
+  {n:185, file:"p175", serie:"fuori-quota", luogo:"", data:"", o:"p"},
+  {n:189, file:"p179", serie:"fuori-quota", luogo:"", data:"", o:"p"},
+  {n:193, file:"p183", serie:"fuori-quota", luogo:"", data:"", o:"p"},
+  {n:196, file:"p187", serie:"fuori-quota", luogo:"", data:"", o:"p"},
+  {n:199, file:"p190", serie:"fuori-quota", luogo:"", data:"", o:"p"},
+  {n:202, file:"p193", serie:"fuori-quota", luogo:"", data:"", o:"p"},
+  {n:205, file:"p197", serie:"fuori-quota", luogo:"", data:"", o:"p"},
+  {n:208, file:"p200", serie:"fuori-quota", luogo:"", data:"", o:"p"},
+  {n:76, file:"p204", serie:"fuori-quota", luogo:"", data:"2024-08", o:"p"},
+  {n:77, file:"p205", serie:"fuori-quota", luogo:"", data:"2024-08", o:"p"},
+  {n:80, file:"p209", serie:"fuori-quota", luogo:"", data:"2024-08", o:"p"},
+  {n:81, file:"p210", serie:"fuori-quota", luogo:"", data:"2024-08", o:"p"},
+  {n:63, file:"p234", serie:"selvatico", luogo:"Sguardi", data:"2024-07", o:"l"},
+  {n:172, file:"p000", serie:"quota", luogo:"", data:"", o:"p"},
+  {n:174, file:"p002", serie:"quota", luogo:"", data:"", o:"p"},
+  {n:176, file:"p004", serie:"quota", luogo:"", data:"", o:"p"},
+  {n:178, file:"p006", serie:"quota", luogo:"", data:"", o:"p"},
+  {n:180, file:"p008", serie:"quota", luogo:"", data:"", o:"p"},
+  {n:183, file:"p011", serie:"quota", luogo:"", data:"", o:"p"},
+  {n:184, file:"p012", serie:"quota", luogo:"", data:"", o:"p"},
+  {n:157, file:"p018", serie:"quota", luogo:"", data:"2025-09", o:"p"},
+  {n:158, file:"p019", serie:"quota", luogo:"", data:"2025-09", o:"p"},
+  {n:164, file:"p035", serie:"quota", luogo:"", data:"2025-12", o:"l"},
+  {n:65, file:"p096", serie:"quota", luogo:"", data:"2024-08", o:"l"},
+  {n:83, file:"p110", serie:"quota", luogo:"", data:"2025-01", o:"p"},
+  {n:108, file:"p138", serie:"quota", luogo:"", data:"2025-06", o:"p"},
+  {n:122, file:"p153", serie:"quota", luogo:"", data:"2025-07", o:"p"},
+  {n:186, file:"p176", serie:"quota", luogo:"", data:"", o:"p"},
+  {n:188, file:"p178", serie:"quota", luogo:"", data:"", o:"p"},
+  {n:190, file:"p180", serie:"quota", luogo:"", data:"", o:"p"},
+  {n:192, file:"p182", serie:"quota", luogo:"", data:"", o:"p"},
+  {n:194, file:"p184", serie:"quota", luogo:"", data:"", o:"p"},
+  {n:195, file:"p185", serie:"quota", luogo:"", data:"", o:"p"},
+  {n:198, file:"p189", serie:"quota", luogo:"", data:"", o:"p"},
+  {n:200, file:"p191", serie:"quota", luogo:"", data:"", o:"p"},
+  {n:206, file:"p198", serie:"quota", luogo:"", data:"", o:"p"},
+  {n:207, file:"p199", serie:"quota", luogo:"", data:"", o:"p"},
+  {n:210, file:"p202", serie:"quota", luogo:"", data:"", o:"p"},
+  {n:211, file:"p214", serie:"quota", luogo:"", data:"", o:"p"},
+  {n:213, file:"p216", serie:"quota", luogo:"", data:"", o:"p"},
+  {n:155, file:"p217", serie:"quota", luogo:"", data:"2025-08", o:"l"},
+  {n:215, file:"p221", serie:"quota", luogo:"", data:"", o:"p"},
+  {n:217, file:"p223", serie:"quota", luogo:"", data:"", o:"p"},
+  {n:221, file:"p227", serie:"quota", luogo:"", data:"", o:"p"},
+  {n:224, file:"p230", serie:"quota", luogo:"", data:"", o:"p"},
+  {n:173, file:"p001", serie:"controluce", luogo:"", data:"", o:"p"},
+  {n:175, file:"p003", serie:"controluce", luogo:"", data:"", o:"l"},
+  {n:179, file:"p007", serie:"controluce", luogo:"", data:"", o:"l"},
+  {n:131, file:"p021", serie:"controluce", luogo:"", data:"2025-08", o:"p"},
+  {n:132, file:"p022", serie:"controluce", luogo:"", data:"2025-08", o:"p"},
+  {n:117, file:"p148", serie:"controluce", luogo:"", data:"2025-06", o:"p"},
+  {n:149, file:"p168", serie:"controluce", luogo:"", data:"2025-08", o:"p"},
+  {n:150, file:"p170", serie:"controluce", luogo:"", data:"2025-08", o:"p"},
+  {n:153, file:"p173", serie:"controluce", luogo:"", data:"2025-08", o:"l"},
+  {n:187, file:"p177", serie:"controluce", luogo:"", data:"", o:"p"},
+  {n:191, file:"p181", serie:"controluce", luogo:"", data:"", o:"p"},
+  {n:136, file:"p027", serie:"da-vicino", luogo:"", data:"2025-08", o:"p"},
+  {n:38, file:"p069", serie:"da-vicino", luogo:"", data:"2024-05", o:"l"},
+  {n:50, file:"p081", serie:"da-vicino", luogo:"", data:"2024-07", o:"p"},
+  {n:51, file:"p082", serie:"da-vicino", luogo:"", data:"2024-07", o:"p"},
+  {n:52, file:"p084", serie:"da-vicino", luogo:"", data:"2024-07", o:"p"},
+  {n:53, file:"p085", serie:"da-vicino", luogo:"", data:"2024-07", o:"p"},
+  {n:54, file:"p086", serie:"da-vicino", luogo:"", data:"2024-07", o:"p"},
+  {n:61, file:"p094", serie:"da-vicino", luogo:"", data:"2024-07", o:"p"},
+  {n:69, file:"p100", serie:"da-vicino", luogo:"", data:"2024-08", o:"p"},
+  {n:106, file:"p136", serie:"da-vicino", luogo:"", data:"2025-05", o:"p"},
+  {n:125, file:"p158", serie:"da-vicino", luogo:"", data:"2025-07", o:"p"},
+  {n:62, file:"p196", serie:"da-vicino", luogo:"", data:"2024-07", o:"p"},
+  {n:212, file:"p215", serie:"da-vicino", luogo:"", data:"", o:"p"},
+  {n:214, file:"p220", serie:"da-vicino", luogo:"", data:"", o:"p"},
+  {n:216, file:"p222", serie:"da-vicino", luogo:"", data:"", o:"p"},
+  {n:218, file:"p224", serie:"da-vicino", luogo:"", data:"", o:"p"},
+  {n:220, file:"p226", serie:"da-vicino", luogo:"", data:"", o:"p"},
+  {n:222, file:"p228", serie:"da-vicino", luogo:"", data:"", o:"p"},
+  {n:16, file:"p015", serie:"selvatico", luogo:"", data:"2024-03", o:"l"},
+  {n:17, file:"p020", serie:"selvatico", luogo:"", data:"2024-03", o:"l"},
+  {n:3, file:"p051", serie:"selvatico", luogo:"", data:"2023-02", o:"l"},
+  {n:18, file:"p053", serie:"selvatico", luogo:"", data:"2024-03", o:"l"},
+  {n:20, file:"p055", serie:"selvatico", luogo:"", data:"2024-03", o:"l"},
+  {n:21, file:"p056", serie:"selvatico", luogo:"", data:"2024-03", o:"l"},
+  {n:22, file:"p057", serie:"selvatico", luogo:"", data:"2024-03", o:"l"},
+  {n:29, file:"p060", serie:"selvatico", luogo:"", data:"2024-04", o:"l"},
+  {n:30, file:"p061", serie:"selvatico", luogo:"", data:"2024-04", o:"l"},
+  {n:31, file:"p062", serie:"selvatico", luogo:"", data:"2024-04", o:"l"},
+  {n:32, file:"p063", serie:"selvatico", luogo:"", data:"2024-04", o:"l"},
+  {n:34, file:"p065", serie:"selvatico", luogo:"", data:"2024-05", o:"l"},
+  {n:36, file:"p067", serie:"selvatico", luogo:"", data:"2024-05", o:"l"},
+  {n:39, file:"p070", serie:"selvatico", luogo:"", data:"2024-05", o:"l"},
+  {n:41, file:"p072", serie:"selvatico", luogo:"", data:"2024-05", o:"l"},
+  {n:42, file:"p073", serie:"selvatico", luogo:"", data:"2024-05", o:"l"},
+  {n:43, file:"p074", serie:"selvatico", luogo:"", data:"2024-05", o:"l"},
+  {n:46, file:"p077", serie:"selvatico", luogo:"", data:"2024-05", o:"l"},
+  {n:47, file:"p078", serie:"selvatico", luogo:"", data:"2024-05", o:"l"},
+  {n:48, file:"p079", serie:"selvatico", luogo:"", data:"2024-05", o:"l"},
+  {n:56, file:"p088", serie:"selvatico", luogo:"", data:"2024-07", o:"l"},
+  {n:73, file:"p106", serie:"selvatico", luogo:"", data:"2024-08", o:"l"},
+  {n:74, file:"p107", serie:"selvatico", luogo:"", data:"2024-08", o:"l"},
+  {n:97, file:"p124", serie:"selvatico", luogo:"", data:"2025-03", o:"l"},
+  {n:98, file:"p125", serie:"selvatico", luogo:"", data:"2025-03", o:"l"},
+  {n:99, file:"p126", serie:"selvatico", luogo:"", data:"2025-03", o:"l"},
+  {n:100, file:"p127", serie:"selvatico", luogo:"", data:"2025-03", o:"l"},
+  {n:104, file:"p133", serie:"selvatico", luogo:"", data:"2025-04", o:"l"},
+  {n:110, file:"p140", serie:"selvatico", luogo:"", data:"2025-06", o:"p"},
+  {n:7, file:"p141", serie:"selvatico", luogo:"", data:"2023-04", o:"l"},
+  {n:111, file:"p142", serie:"selvatico", luogo:"", data:"2025-06", o:"l"},
+  {n:112, file:"p143", serie:"selvatico", luogo:"", data:"2025-06", o:"l"},
+  {n:113, file:"p144", serie:"selvatico", luogo:"", data:"2025-06", o:"l"},
+  {n:114, file:"p145", serie:"selvatico", luogo:"", data:"2025-06", o:"l"},
+  {n:115, file:"p146", serie:"selvatico", luogo:"", data:"2025-06", o:"l"},
+  {n:119, file:"p150", serie:"selvatico", luogo:"", data:"2025-06", o:"p"},
+  {n:9, file:"p160", serie:"selvatico", luogo:"", data:"2023-09", o:"l"},
+  {n:24, file:"p161", serie:"selvatico", luogo:"", data:"2024-03", o:"l"},
+  {n:10, file:"p162", serie:"selvatico", luogo:"", data:"2023-10", o:"l"},
+  {n:26, file:"p164", serie:"selvatico", luogo:"", data:"2024-03", o:"l"},
+  {n:12, file:"p169", serie:"selvatico", luogo:"", data:"2023-10", o:"l"},
+  {n:33, file:"p219", serie:"selvatico", luogo:"", data:"2024-04", o:"l"},
+  {n:120, file:"p232", serie:"selvatico", luogo:"", data:"2025-06", o:"l"},
+  {n:161, file:"p032", serie:"bianco", luogo:"", data:"2025-12", o:"p"},
+  {n:162, file:"p033", serie:"bianco", luogo:"", data:"2025-12", o:"p"},
+  {n:87, file:"p114", serie:"bianco", luogo:"", data:"2025-01", o:"l"},
+  {n:88, file:"p115", serie:"bianco", luogo:"", data:"2025-01", o:"l"},
+  {n:89, file:"p116", serie:"bianco", luogo:"", data:"2025-01", o:"l"},
+  {n:96, file:"p123", serie:"bianco", luogo:"", data:"2025-01", o:"l"},
+  {n:78, file:"p206", serie:"fuori-quota", luogo:"", data:"2024-08", o:"p"},
+  {n:79, file:"p208", serie:"fuori-quota", luogo:"", data:"2024-08", o:"l"},
+  {n:1, file:"p211", serie:"fuori-quota", luogo:"", data:"2022-07", o:"p"},
+  {n:2, file:"p212", serie:"fuori-quota", luogo:"", data:"2022-07", o:"p"},
+  {n:93, file:"p120", serie:"bianco", luogo:"", data:"2025-01", o:"l"}
+];
+const pad = n => "N° " + String(n).padStart(3,"0");
+const MESI=["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
+const quando = p => p.data ? MESI[+p.data.slice(5,7)-1]+" "+p.data.slice(0,4) : "";
+const place = p => p.luogo ? `<span class="place">${p.luogo}</span>` : `<span class="place">${quando(p) || "&nbsp;"}</span>`;
+const altOf = p => SERIES.find(s=>s.id===p.serie).titolo + ", fotografia " + pad(p.n);
+const inSerie = id => PHOTOS.filter(p => p.serie === id);
+const foto = n => n === 1 ? "1 foto" : n + " foto";
+
+const cover = PHOTOS.find(p=>p.file==="p048");
+document.getElementById("cover").innerHTML = `
+  <figure><img src="img/${cover.file}.jpg" alt="${altOf(cover)}"></figure>
+  <div class="cover-text">
+    <span class="kicker">${PHOTOS.length} fotografie · ${SERIES.length} serie</span>
+    <h1>off<em>topic</em></h1>
+    <p>Luoghi e luce. Una foto alla volta, senza spiegazioni.</p>
+    <div class="rule"></div>
+    <div class="cap"><span class="num">${pad(cover.n)}</span>${place(cover)}</div>
+  </div>`;
+
+document.getElementById("series").innerHTML = SERIES.map((s,i) => `
+  <a class="serie-card" href="#serie-${s.id}">
+    <div class="ph"><img src="img/${s.cover}.jpg" alt="" loading="lazy"></div>
+    <div class="serie-meta"><span class="num">Serie ${String(i+1).padStart(2,"0")}</span><span class="when">${foto(inSerie(s.id).length)}</span></div>
+    <h3>${s.titolo}</h3>
+    <p>${s.sotto}</p>
+  </a>`).join("");
+
+document.getElementById("count").textContent = PHOTOS.length + " fotografie";
+document.getElementById("count2").textContent = PHOTOS.length + " fotografie";
+
+function showSerie(id){
+  const i = SERIES.findIndex(s => s.id === id), s = SERIES[i];
+  document.getElementById("serie-head").innerHTML = `
+    <a class="back" href="#">← Tutte le serie</a>
+    <span class="kicker">Serie ${String(i+1).padStart(2,"0")} · ${foto(inSerie(id).length)}</span>
+    <h2>${s.titolo}</h2><p>${s.sotto}</p>`;
+  document.getElementById("feed").innerHTML = inSerie(id).map(p => `
+    <figure class="plate ${p.o}" id="foto-${p.file}">
+      <img src="img/${p.file}.jpg" alt="${altOf(p)}" loading="lazy">
+      <figcaption><span class="cap-left"><span class="num">${pad(p.n)}</span>${place(p)}</span><span class="when">${p.luogo ? quando(p) : ""}</span></figcaption>
+    </figure>`).join("");
+  const nx = SERIES[(i+1) % SERIES.length];
+  document.getElementById("next").innerHTML = `<a class="back" href="#">← Tutte le serie</a><a href="#serie-${nx.id}">${nx.titolo} →</a>`;
+}
+
+let filtro = "tutte";
+function drawGrid(){
+  document.getElementById("chips").innerHTML = [{id:"tutte",titolo:"Tutte"}, ...SERIES].map(s =>
+    `<button type="button" id="chip-${s.id}" data-f="${s.id}" aria-pressed="${s.id===filtro}">${s.titolo}</button>`).join("");
+  document.getElementById("grid").innerHTML = PHOTOS.filter(p => filtro==="tutte" || p.serie===filtro).map(p => `
+    <a href="#serie-${p.serie}" data-open="${p.file}"><img src="img/${p.file}-s.jpg" alt="${altOf(p)}" loading="lazy"><span class="tag">${pad(p.n)}</span></a>`).join("");
+}
+document.getElementById("chips").addEventListener("click", e => { const b=e.target.closest("button"); if(b){ filtro=b.dataset.f; drawGrid(); } });
+drawGrid();
+
+/* allinea la didascalia alla larghezza reale della foto verticale */
+function fitCaptions(){
+  document.querySelectorAll(".plate.p").forEach(f=>{
+    const img=f.querySelector("img"); if(img.complete) f.style.setProperty("--w", img.getBoundingClientRect().width+"px");
+    else img.addEventListener("load",fitCaptions,{once:true});
+  });
+}
+addEventListener("resize",fitCaptions);
+
+function route(){
+  const h = location.hash.replace("#","");
+  const views = {home:"v-home", serie:"v-serie", archivio:"v-archivio", storie:"v-storie", info:"v-info"};
+  let v = "home";
+  if (h.startsWith("serie-") && SERIES.some(s => "serie-"+s.id === h)) { v = "serie"; showSerie(h.slice(6)); }
+  else if (views[h]) v = h;
+  for (const k in views) document.getElementById(views[k]).hidden = (k!==v);
+  const nav = v === "serie" ? "home" : v;
+  document.querySelectorAll("[data-nav]").forEach(a=>{ if(a.dataset.nav===nav) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+  fitCaptions();
+  window.scrollTo(0,0);
+}
+addEventListener("hashchange",route);
+route();
+
+/* schermo intero: scorre dentro la serie aperta, o dentro il filtro dell'archivio */
+let lbList = [], lbI = 0;
+const lb = document.getElementById("lb");
+function lbShow(){
+  const p = lbList[lbI];
+  const im = document.getElementById("lb-img"); im.src = `img/${p.file}.jpg`; im.alt = altOf(p);
+  document.getElementById("lb-pos").textContent = `${lbI+1} / ${lbList.length}`;
+  document.getElementById("lb-cap").innerHTML = `<span class="cap-left"><span class="num">${pad(p.n)}</span>${place(p)}</span><span class="when">${p.luogo ? quando(p) : ""}</span>`;
+}
+function lbOpen(list, file){ lbList = list; lbI = Math.max(0, list.findIndex(p=>p.file===file)); lbShow(); lb.hidden = false; document.body.style.overflow="hidden"; document.getElementById("lb-close").focus(); }
+function lbClose(){ lb.hidden = true; document.body.style.overflow=""; }
+function lbStep(d){ lbI = (lbI + d + lbList.length) % lbList.length; lbShow(); }
+document.getElementById("lb-close").onclick = lbClose;
+document.getElementById("lb-prev").onclick = () => lbStep(-1);
+document.getElementById("lb-next").onclick = () => lbStep(1);
+addEventListener("keydown", e => { if (lb.hidden) return; if (e.key==="Escape") lbClose(); if (e.key==="ArrowLeft") lbStep(-1); if (e.key==="ArrowRight") lbStep(1); });
+let x0 = null;
+document.getElementById("lb-stage").addEventListener("touchstart", e => x0 = e.touches[0].clientX, {passive:true});
+document.getElementById("lb-stage").addEventListener("touchend", e => { if (x0===null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx)>40) lbStep(dx<0?1:-1); x0=null; });
+document.getElementById("feed").addEventListener("click", e => {
+  const f = e.target.closest(".plate"); if (!f || e.target.tagName!=="IMG") return;
+  const file = f.id.replace("foto-",""); const serie = PHOTOS.find(p=>p.file===file).serie;
+  lbOpen(inSerie(serie), file);
+});
+document.getElementById("grid").addEventListener("click", e => {
+  const a = e.target.closest("[data-open]"); if (!a) return; e.preventDefault();
+  lbOpen(PHOTOS.filter(p => filtro==="tutte" || p.serie===filtro), a.dataset.open);
+});
+</script>
+
+</body>
+</html>
