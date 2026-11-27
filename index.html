@@ -18,6 +18,7 @@ img{max-width:100%}
 
 /* Layout: una rivista notturna. Copertina a tutta pagina, poi una foto per "pagina" con didascalia minima, archivio a griglia. Unico tema scuro, per scelta. */
 :root{
+  /* base nera, elegante. Dentro ogni serie lo sfondo sfuma nel suo colore tenue (vedi SERIES nello script) */
   --bg:#0b0b0a;
   --surface:#151412;
   --fg:#ece8e1;
@@ -30,7 +31,7 @@ img{max-width:100%}
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--fg);font-family:var(--text);font-size:15px;line-height:1.55;margin:0;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--fg);transition:background-color .7s ease,color .7s ease;font-family:var(--text);font-size:15px;line-height:1.55;margin:0;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 .wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .inner{max-width:1200px;margin:0 auto}
@@ -114,8 +115,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 @media (max-width:760px){.series{grid-template-columns:minmax(0,1fr)}.serie-card .ph{aspect-ratio:4/3}}
 
 /* schermo intero */
-.lb{position:fixed;inset:0;z-index:50;background:#050505;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:calc(env(safe-area-inset-top,0px) + 8px) max(12px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 14px) max(12px,env(safe-area-inset-left,0px))}
+.lb{position:fixed;inset:0;z-index:50;background:var(--lb,#050505);color:#ece8e1;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:calc(env(safe-area-inset-top,0px) + 8px) max(12px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 14px) max(12px,env(safe-area-inset-left,0px))}
 .lb[hidden]{display:none!important}
+.lb .num{color:#e2b273}.lb .place{color:#ece8e1}.lb .when{color:#a9a196}.lb .lb-cap{border-top-color:rgba(255,255,255,.14)}
+.lb button{color:#ece8e1}
 .lb-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .lb-stage{display:flex;align-items:center;justify-content:center;min-height:0;position:relative}
 .lb-stage img{max-width:100%;max-height:100%;object-fit:contain;display:block;user-select:none}
@@ -242,15 +245,16 @@ footer .logo{font-size:16px}
 </footer>
 
 <script>
-/* Le serie. Una nuova serie è una riga qui. */
+/* Le serie. Una nuova serie è una riga qui, con i suoi colori: fondo, testo, testo tenue, accento.
+   I colori sono tenui e presi dalle foto di ogni serie. */
 const SERIES = [
-  {id:"quota",       titolo:"Quota",       sotto:"Dolomiti e dintorni, nelle ore in cui la luce è bassa.", cover:"p095"},
-  {id:"selvatico",   titolo:"Selvatico",   sotto:"Chi abita la montagna e non si fa vedere spesso.",       cover:"p105"},
-  {id:"bianco",      titolo:"Bianco",      sotto:"Neve, silenzio e un ermellino.",                         cover:"p118"},
-  {id:"controluce",  titolo:"Controluce",  sotto:"Quando il sole sta dentro la foto.",                     cover:"p023"},
-  {id:"da-vicino",   titolo:"Da vicino",   sotto:"Le cose piccole che si vedono solo fermandosi.",         cover:"p195"},
-  {id:"sud",         titolo:"Sud",         sotto:"Creta: palme, pietra calda e mare d'agosto.",                   cover:"p048"},
-  {id:"fuori-quota", titolo:"Fuori quota", sotto:"Le volte che sono sceso in città.",                      cover:"p190"},
+  {id:"quota",       titolo:"Quota",       sotto:"Dolomiti e dintorni, nelle ore in cui la luce è bassa.", cover:"p095", bg:"#2f3b41", fg:"#e6ebed", muted:"#9aaab2", accent:"#a9c0cc"},
+  {id:"selvatico",   titolo:"Selvatico",   sotto:"Chi abita la montagna e non si fa vedere spesso.",       cover:"p105", bg:"#2e3829", fg:"#e7eadf", muted:"#9ca690", accent:"#b4c48f"},
+  {id:"bianco",      titolo:"Bianco",      sotto:"Neve, silenzio e un ermellino.",                         cover:"p118", bg:"#dfe5ea", fg:"#25313a", muted:"#5f6f7b", accent:"#5d7f97"},
+  {id:"controluce",  titolo:"Controluce",  sotto:"Quando il sole sta dentro la foto.",                     cover:"p023", bg:"#3a2a1f", fg:"#f1e6da", muted:"#b49c86", accent:"#e0a464"},
+  {id:"da-vicino",   titolo:"Da vicino",   sotto:"Le cose piccole che si vedono solo fermandosi.",         cover:"p195", bg:"#dde2d2", fg:"#2c3122", muted:"#646b55", accent:"#7a6a2f"},
+  {id:"sud",         titolo:"Sud",         sotto:"Creta: palme, pietra calda e mare d'agosto.",                   cover:"p048", bg:"#e9ddcc", fg:"#3a2a20", muted:"#7d6a5a", accent:"#a9573a"},
+  {id:"fuori-quota", titolo:"Fuori quota", sotto:"Le volte che sono sceso in città.",                      cover:"p190", bg:"#383235", fg:"#ece6e7", muted:"#a69b9e", accent:"#d08c7c"},
 ];
 /* Ogni foto è una riga qui: numero, file, serie, luogo, data (anno-mese), orientamento. */
 const PHOTOS = [
@@ -473,7 +477,7 @@ const foto = n => n === 1 ? "1 foto" : n + " foto";
 
 const cover = PHOTOS.find(p=>p.file==="p048");
 document.getElementById("cover").innerHTML = `
-  <figure><img src="img/${cover.file}.jpg" alt="${altOf(cover)}"></figure>
+  <figure><img src="img/${cover.file}.jpg" srcset="img/${cover.file}.jpg 1600w, img/${cover.file}-xl.jpg 2560w" sizes="(min-width: 760px) 50vw, 100vw" alt="${altOf(cover)}"></figure>
   <div class="cover-text">
     <span class="kicker">${PHOTOS.length} fotografie · ${SERIES.length} serie</span>
     <h1>off<em>topic</em></h1>
@@ -501,7 +505,7 @@ function showSerie(id){
     <h2>${s.titolo}</h2><p>${s.sotto}</p>`;
   document.getElementById("feed").innerHTML = inSerie(id).map(p => `
     <figure class="plate ${p.o}" id="foto-${p.file}">
-      <img src="img/${p.file}.jpg" alt="${altOf(p)}" loading="lazy">
+      <img src="img/${p.file}.jpg" srcset="img/${p.file}.jpg 1600w, img/${p.file}-xl.jpg 2560w" sizes="(min-width: 1240px) 1200px, 100vw" alt="${altOf(p)}" loading="lazy">
       <figcaption><span class="cap-left"><span class="num">${pad(p.n)}</span>${place(p)}</span><span class="when">${p.luogo ? quando(p) : ""}</span></figcaption>
     </figure>`).join("");
   const nx = SERIES[(i+1) % SERIES.length];
@@ -527,6 +531,12 @@ function fitCaptions(){
 }
 addEventListener("resize",fitCaptions);
 
+function applyColors(s){
+  const r = document.documentElement.style;
+  for (const t of ["bg","fg","muted","accent"]) { if (s) r.setProperty("--"+t, s[t]); else r.removeProperty("--"+t); }
+  if (s) { r.setProperty("--line", `color-mix(in srgb, ${s.fg} 16%, ${s.bg})`); r.setProperty("--surface", `color-mix(in srgb, ${s.fg} 8%, ${s.bg})`); r.setProperty("--lb", `color-mix(in srgb, ${s.accent} 18%, #0e0d0c)`); }
+  else { r.removeProperty("--line"); r.removeProperty("--surface"); r.removeProperty("--lb"); }
+}
 function route(){
   const h = location.hash.replace("#","");
   const views = {home:"v-home", serie:"v-serie", archivio:"v-archivio", storie:"v-storie", info:"v-info"};
@@ -534,6 +544,7 @@ function route(){
   if (h.startsWith("serie-") && SERIES.some(s => "serie-"+s.id === h)) { v = "serie"; showSerie(h.slice(6)); }
   else if (views[h]) v = h;
   for (const k in views) document.getElementById(views[k]).hidden = (k!==v);
+  applyColors(v==="serie" ? SERIES.find(s=>"serie-"+s.id===h) : null);
   const nav = v === "serie" ? "home" : v;
   document.querySelectorAll("[data-nav]").forEach(a=>{ if(a.dataset.nav===nav) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
   fitCaptions();
@@ -547,7 +558,7 @@ let lbList = [], lbI = 0;
 const lb = document.getElementById("lb");
 function lbShow(){
   const p = lbList[lbI];
-  const im = document.getElementById("lb-img"); im.src = `img/${p.file}.jpg`; im.alt = altOf(p);
+  const im = document.getElementById("lb-img"); im.src = `img/${p.file}${(innerWidth*(devicePixelRatio||1))>1700 ? "-xl" : ""}.jpg`; im.alt = altOf(p);
   document.getElementById("lb-pos").textContent = `${lbI+1} / ${lbList.length}`;
   document.getElementById("lb-cap").innerHTML = `<span class="cap-left"><span class="num">${pad(p.n)}</span>${place(p)}</span><span class="when">${p.luogo ? quando(p) : ""}</span>`;
 }
