@@ -251,7 +251,7 @@ footer .logo{font-size:16px}
 /* Le serie. Una nuova serie è una riga qui, con i suoi colori: fondo, testo, testo tenue, accento.
    I colori sono tenui e presi dalle foto di ogni serie. */
 const SERIES = [
-  {id:"quota",       titolo:"Quota",       sotto:"Dolomiti e dintorni, nelle ore in cui la luce è bassa.", cover:"p095", bg:"#2f3b41", fg:"#e6ebed", muted:"#9aaab2", accent:"#a9c0cc"},
+  {id:"quota",       titolo:"Quota",       sotto:"Dolomiti e dintorni, nelle ore in cui la luce è bassa.", cover:"p230", pos:"50% 100%", bg:"#2f3b41", fg:"#e6ebed", muted:"#9aaab2", accent:"#a9c0cc"},
   {id:"selvatico",   titolo:"Selvatico",   sotto:"Chi abita la montagna e non si fa vedere spesso.",       cover:"p105", bg:"#2e3829", fg:"#e7eadf", muted:"#9ca690", accent:"#b4c48f"},
   {id:"bianco",      titolo:"Bianco",      sotto:"Neve, silenzio e un ermellino.",                         cover:"p118", bg:"#dfe5ea", fg:"#25313a", muted:"#5f6f7b", accent:"#5d7f97"},
   {id:"controluce",  titolo:"Controluce",  sotto:"Quando il sole sta dentro la foto.",                     cover:"p023", bg:"#3a2a1f", fg:"#f1e6da", muted:"#b49c86", accent:"#e0a464"},
@@ -259,7 +259,7 @@ const SERIES = [
   {id:"sud",         titolo:"Sud",         sotto:"Creta: palme, pietra calda e mare d'agosto.",                   cover:"p048", bg:"#e9ddcc", fg:"#3a2a20", muted:"#7d6a5a", accent:"#a9573a"},
   {id:"fuori-quota", titolo:"Fuori quota", sotto:"Le volte che sono sceso in città.",                      cover:"p190", bg:"#383235", fg:"#ece6e7", muted:"#a69b9e", accent:"#d08c7c"},
   /* raccolta: prende le foto segnate bn:true, che restano anche nella loro serie */
-  {id:"bianco-nero", titolo:"Bianco e nero", sotto:"Quando il colore era di troppo.",                cover:"p218", bg:"#232323", fg:"#ecebe8", muted:"#9c9b97", accent:"#cfcdc8", raccolta:"bn"},
+  {id:"bianco-nero", titolo:"Bianco e nero", sotto:"Quando il colore era di troppo.",                cover:"p218", bg:"#232323", fg:"#ecebe8", muted:"#9c9b97", accent:"#cfcdc8", raccolta:"bn"}
 ];
 /* Ogni foto è una riga qui: numero, file, serie, luogo, data (anno-mese), orientamento, c = posto nella scala dei colori
    (dai toni caldi a verdi, azzurri, poi grigi e bianco e nero dal chiaro allo scuro): dentro le serie le foto vanno in questo ordine. bn:true = va anche in "Bianco e nero". */
@@ -282,8 +282,8 @@ const PHOTOS = [
   {n:152, file:"p025", serie:"quota", luogo:"Alto Adige", data:"2025-10", o:"p", c:98},
   {n:208, file:"p231", serie:"quota", luogo:"", data:"", o:"p", c:129},
   {n:184, file:"p192", serie:"quota", luogo:"", data:"", o:"p", c:41},
-  {n:149, file:"p218", serie:"quota", luogo:"", data:"2025-08", o:"p", bn:true, c:182},
-  {n:153, file:"p031", serie:"bianco", luogo:"", data:"2025-12", o:"p", c:122},
+  {n:149, file:"p218", serie:"bianco-nero", luogo:"", data:"2025-08", o:"p", bn:true, c:182},
+  {n:153, file:"p031", serie:"bianco", luogo:"", data:"2025-12", o:"p", c:1000},
   {n:157, file:"p040", serie:"bianco", luogo:"", data:"2026-01", o:"l", c:112},
   {n:158, file:"p042", serie:"bianco", luogo:"", data:"2026-01", o:"p", c:103},
   {n:159, file:"p043", serie:"bianco", luogo:"", data:"2026-01", o:"l", c:105},
@@ -294,13 +294,12 @@ const PHOTOS = [
   {n:90, file:"p119", serie:"bianco", luogo:"", data:"2025-01", o:"l", c:153},
   {n:92, file:"p121", serie:"bianco", luogo:"", data:"2025-01", o:"l", c:126},
   {n:93, file:"p122", serie:"bianco", luogo:"", data:"2025-01", o:"l", c:152},
-  {n:99, file:"p128", serie:"bianco", luogo:"", data:"2025-03", o:"l", c:141},
-  {n:100, file:"p130", serie:"bianco", luogo:"", data:"2025-03", o:"l", c:132},
+  {n:99, file:"p128", serie:"bianco", luogo:"", data:"2025-03", o:"l", c:1002},
+  {n:100, file:"p130", serie:"bianco", luogo:"", data:"2025-03", o:"l", c:1001},
   {n:164, file:"p005", serie:"controluce", luogo:"", data:"", o:"l", c:8},
   {n:166, file:"p009", serie:"controluce", luogo:"", data:"", o:"l", c:57},
   {n:129, file:"p023", serie:"controluce", luogo:"", data:"2025-08", o:"p", c:6},
   {n:130, file:"p024", serie:"controluce", luogo:"", data:"2025-08", o:"p", c:9},
-  {n:57, file:"p090", serie:"controluce", luogo:"", data:"2024-07", o:"l", c:0},
   {n:64, file:"p097", serie:"controluce", luogo:"", data:"2024-08", o:"p", c:3},
   {n:69, file:"p104", serie:"controluce", luogo:"", data:"2024-08", o:"l", c:10},
   {n:143, file:"p166", serie:"controluce", luogo:"", data:"2025-08", o:"l", c:149},
@@ -314,8 +313,6 @@ const PHOTOS = [
   {n:131, file:"p026", serie:"da-vicino", luogo:"", data:"2025-08", o:"p", c:15},
   {n:4, file:"p058", serie:"da-vicino", luogo:"", data:"2023-02", o:"l", c:148},
   {n:37, file:"p068", serie:"da-vicino", luogo:"", data:"2024-05", o:"l", c:60},
-  {n:49, file:"p080", serie:"da-vicino", luogo:"", data:"2024-07", o:"p", c:82},
-  {n:55, file:"p087", serie:"da-vicino", luogo:"", data:"2024-07", o:"p", c:72},
   {n:58, file:"p092", serie:"da-vicino", luogo:"", data:"2024-07", o:"l", c:28},
   {n:59, file:"p093", serie:"da-vicino", luogo:"", data:"2024-07", o:"p", c:66},
   {n:68, file:"p102", serie:"da-vicino", luogo:"", data:"2024-08", o:"p", c:65},
@@ -336,7 +333,6 @@ const PHOTOS = [
   {n:6, file:"p091", serie:"selvatico", luogo:"", data:"2023-04", o:"l", c:136},
   {n:70, file:"p105", serie:"selvatico", luogo:"", data:"2024-08", o:"l", c:45},
   {n:80, file:"p108", serie:"selvatico", luogo:"", data:"2024-12", o:"l", c:95},
-  {n:101, file:"p132", serie:"selvatico", luogo:"", data:"2025-04", o:"l", c:169},
   {n:107, file:"p139", serie:"selvatico", luogo:"", data:"2025-06", o:"l", c:25},
   {n:114, file:"p147", serie:"selvatico", luogo:"", data:"2025-06", o:"p", c:143},
   {n:8, file:"p154", serie:"selvatico", luogo:"", data:"2023-09", o:"l", c:4},
@@ -401,10 +397,8 @@ const PHOTOS = [
   {n:115, file:"p148", serie:"controluce", luogo:"", data:"2025-06", o:"p", c:167},
   {n:147, file:"p173", serie:"controluce", luogo:"", data:"2025-08", o:"l", c:183},
   {n:175, file:"p181", serie:"controluce", luogo:"", data:"", o:"p", c:30},
-  {n:132, file:"p027", serie:"da-vicino", luogo:"", data:"2025-08", o:"p", c:14},
   {n:38, file:"p069", serie:"da-vicino", luogo:"", data:"2024-05", o:"l", c:27},
   {n:50, file:"p081", serie:"da-vicino", luogo:"", data:"2024-07", o:"p", c:75},
-  {n:51, file:"p082", serie:"da-vicino", luogo:"", data:"2024-07", o:"p", c:63},
   {n:52, file:"p084", serie:"da-vicino", luogo:"", data:"2024-07", o:"p", c:76},
   {n:53, file:"p085", serie:"da-vicino", luogo:"", data:"2024-07", o:"p", c:49},
   {n:54, file:"p086", serie:"da-vicino", luogo:"", data:"2024-07", o:"p", c:70},
@@ -412,8 +406,6 @@ const PHOTOS = [
   {n:67, file:"p100", serie:"da-vicino", luogo:"", data:"2024-08", o:"p", c:64},
   {n:104, file:"p136", serie:"da-vicino", luogo:"", data:"2025-05", o:"p", c:36},
   {n:123, file:"p158", serie:"da-vicino", luogo:"", data:"2025-07", o:"p", c:46},
-  {n:61, file:"p196", serie:"da-vicino", luogo:"", data:"2024-07", o:"p", c:84},
-  {n:195, file:"p215", serie:"da-vicino", luogo:"", data:"", o:"p", c:68},
   {n:197, file:"p220", serie:"da-vicino", luogo:"", data:"", o:"p", c:62},
   {n:199, file:"p222", serie:"da-vicino", luogo:"", data:"", o:"p", c:79},
   {n:201, file:"p224", serie:"da-vicino", luogo:"", data:"", o:"p", c:73},
@@ -449,10 +441,6 @@ const PHOTOS = [
   {n:102, file:"p133", serie:"selvatico", luogo:"", data:"2025-04", o:"l", c:165},
   {n:108, file:"p140", serie:"selvatico", luogo:"", data:"2025-06", o:"p", c:51},
   {n:7, file:"p141", serie:"selvatico", luogo:"", data:"2023-04", o:"l", c:69},
-  {n:109, file:"p142", serie:"selvatico", luogo:"", data:"2025-06", o:"l", c:55},
-  {n:110, file:"p143", serie:"selvatico", luogo:"", data:"2025-06", o:"l", c:52},
-  {n:111, file:"p144", serie:"selvatico", luogo:"", data:"2025-06", o:"l", c:61},
-  {n:112, file:"p145", serie:"selvatico", luogo:"", data:"2025-06", o:"l", c:144},
   {n:113, file:"p146", serie:"selvatico", luogo:"", data:"2025-06", o:"l", c:145},
   {n:117, file:"p150", serie:"selvatico", luogo:"", data:"2025-06", o:"p", c:172},
   {n:9, file:"p160", serie:"selvatico", luogo:"", data:"2023-09", o:"l", c:17},
@@ -493,7 +481,7 @@ document.getElementById("cover").innerHTML = `
 
 document.getElementById("series").innerHTML = SERIES.map((s,i) => `
   <a class="serie-card" href="#serie-${s.id}">
-    <div class="ph"><img src="img/${s.cover}.jpg" alt="" loading="lazy"></div>
+    <div class="ph"><img src="img/${s.cover}.jpg" style="object-position:${s.pos||"50% 50%"}" alt="" loading="lazy"></div>
     <div class="serie-meta"><span class="num">Serie ${String(i+1).padStart(2,"0")}</span><span class="when">${foto(inSerie(s.id).length)}</span></div>
     <h3>${s.titolo}</h3>
     <p>${s.sotto}</p>
