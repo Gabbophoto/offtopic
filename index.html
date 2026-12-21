@@ -77,6 +77,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 
 /* archivio */
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding-block:28px 96px}
+#feed{padding-block:clamp(32px,5vw,56px) clamp(48px,7vw,88px)}
 .grid a{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;background:var(--surface)}
 .grid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease,opacity .3s}
 .grid a:hover img{transform:scale(1.03);opacity:.85}
@@ -94,6 +95,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .serie-card{display:flex;flex-direction:column;gap:14px;text-decoration:none}
 .serie-card:first-child{grid-column:1/-1}
 .serie-card:first-child .ph{aspect-ratio:21/9}
+.serie-card:last-child:nth-child(even){grid-column:1/-1}
+.serie-card:last-child:nth-child(even) .ph{aspect-ratio:21/9}
 .serie-card .ph{aspect-ratio:4/3;overflow:hidden;background:var(--surface)}
 .serie-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s ease}
 .serie-card:hover img{transform:scale(1.03)}
@@ -181,7 +184,7 @@ footer .logo{font-size:16px}
   <section class="view" id="v-serie" hidden>
     <div class="wrap"><div class="inner">
       <div class="serie-head" id="serie-head"></div>
-      <div class="feed" id="feed"></div>
+      <div class="grid" id="feed"></div>
       <div class="next" id="next"></div>
     </div></div>
   </section>
@@ -255,8 +258,10 @@ const SERIES = [
   {id:"da-vicino",   titolo:"Da vicino",   sotto:"Le cose piccole che si vedono solo fermandosi.",         cover:"p195", bg:"#dde2d2", fg:"#2c3122", muted:"#646b55", accent:"#7a6a2f"},
   {id:"sud",         titolo:"Sud",         sotto:"Creta: palme, pietra calda e mare d'agosto.",                   cover:"p048", bg:"#e9ddcc", fg:"#3a2a20", muted:"#7d6a5a", accent:"#a9573a"},
   {id:"fuori-quota", titolo:"Fuori quota", sotto:"Le volte che sono sceso in città.",                      cover:"p190", bg:"#383235", fg:"#ece6e7", muted:"#a69b9e", accent:"#d08c7c"},
+  /* raccolta: prende le foto segnate bn:true, che restano anche nella loro serie */
+  {id:"bianco-nero", titolo:"Bianco e nero", sotto:"Quando il colore era di troppo.",                cover:"p218", bg:"#232323", fg:"#ecebe8", muted:"#9c9b97", accent:"#cfcdc8", raccolta:"bn"},
 ];
-/* Ogni foto è una riga qui: numero, file, serie, luogo, data (anno-mese), orientamento. */
+/* Ogni foto è una riga qui: numero, file, serie, luogo, data (anno-mese), orientamento. bn:true = va anche in "Bianco e nero". */
 const PHOTOS = [
   {n:154, file:"p034", serie:"quota", luogo:"", data:"2025-12", o:"p"},
   {n:155, file:"p036", serie:"quota", luogo:"", data:"2025-12", o:"p"},
@@ -273,16 +278,17 @@ const PHOTOS = [
   {n:192, file:"p201", serie:"quota", luogo:"", data:"", o:"p"},
   {n:202, file:"p225", serie:"quota", luogo:"", data:"", o:"p"},
   {n:206, file:"p229", serie:"quota", luogo:"", data:"", o:"p"},
+  {n:152, file:"p025", serie:"quota", luogo:"Alto Adige", data:"2025-10", o:"p"},
   {n:208, file:"p231", serie:"quota", luogo:"", data:"", o:"p"},
   {n:184, file:"p192", serie:"quota", luogo:"", data:"", o:"p"},
-  {n:149, file:"p218", serie:"quota", luogo:"", data:"2025-08", o:"p"},
+  {n:149, file:"p218", serie:"quota", luogo:"", data:"2025-08", o:"p", bn:true},
   {n:153, file:"p031", serie:"bianco", luogo:"", data:"2025-12", o:"p"},
   {n:157, file:"p040", serie:"bianco", luogo:"", data:"2026-01", o:"l"},
   {n:158, file:"p042", serie:"bianco", luogo:"", data:"2026-01", o:"p"},
   {n:159, file:"p043", serie:"bianco", luogo:"", data:"2026-01", o:"l"},
   {n:160, file:"p045", serie:"bianco", luogo:"", data:"2026-01", o:"l"},
   {n:84, file:"p113", serie:"bianco", luogo:"", data:"2025-01", o:"l"},
-  {n:88, file:"p117", serie:"bianco", luogo:"", data:"2025-01", o:"l"},
+  {n:88, file:"p117", serie:"bianco", luogo:"", data:"2025-01", o:"l", bn:true},
   {n:89, file:"p118", serie:"bianco", luogo:"", data:"2025-01", o:"l"},
   {n:90, file:"p119", serie:"bianco", luogo:"", data:"2025-01", o:"l"},
   {n:92, file:"p121", serie:"bianco", luogo:"", data:"2025-01", o:"l"},
@@ -344,8 +350,7 @@ const PHOTOS = [
   {n:126, file:"p014", serie:"sud", luogo:"Creta", data:"2025-08", o:"p"},
   {n:127, file:"p016", serie:"sud", luogo:"Creta", data:"2025-08", o:"p"},
   {n:128, file:"p017", serie:"sud", luogo:"Creta", data:"2025-08", o:"l"},
-  {n:152, file:"p025", serie:"sud", luogo:"Creta", data:"2025-10", o:"p"},
-  {n:133, file:"p028", serie:"sud", luogo:"Creta", data:"2025-08", o:"p"},
+    {n:133, file:"p028", serie:"sud", luogo:"Creta", data:"2025-08", o:"p"},
   {n:134, file:"p029", serie:"sud", luogo:"Creta", data:"2025-08", o:"p"},
   {n:135, file:"p030", serie:"sud", luogo:"Creta", data:"2025-08", o:"l"},
   {n:136, file:"p037", serie:"sud", luogo:"Creta", data:"2025-08", o:"l"},
@@ -380,7 +385,6 @@ const PHOTOS = [
   {n:172, file:"p178", serie:"quota", luogo:"", data:"", o:"p"},
   {n:174, file:"p180", serie:"quota", luogo:"", data:"", o:"p"},
   {n:176, file:"p182", serie:"quota", luogo:"", data:"", o:"p"},
-  {n:178, file:"p185", serie:"quota", luogo:"", data:"", o:"p"},
   {n:181, file:"p189", serie:"quota", luogo:"", data:"", o:"p"},
   {n:183, file:"p191", serie:"quota", luogo:"", data:"", o:"p"},
   {n:189, file:"p198", serie:"quota", luogo:"", data:"", o:"p"},
@@ -472,7 +476,7 @@ const MESI=["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","ag
 const quando = p => p.data ? MESI[+p.data.slice(5,7)-1]+" "+p.data.slice(0,4) : "";
 const place = p => p.luogo ? `<span class="place">${p.luogo}</span>` : `<span class="place">${quando(p) || "&nbsp;"}</span>`;
 const altOf = p => SERIES.find(s=>s.id===p.serie).titolo + ", fotografia " + pad(p.n);
-const inSerie = id => PHOTOS.filter(p => p.serie === id);
+const inSerie = id => { const s = SERIES.find(x=>x.id===id); return PHOTOS.filter(p => s && s.raccolta ? p[s.raccolta] : p.serie === id); };
 const foto = n => n === 1 ? "1 foto" : n + " foto";
 
 const cover = PHOTOS.find(p=>p.file==="p048");
@@ -503,21 +507,20 @@ function showSerie(id){
     <a class="back" href="#">← Tutte le serie</a>
     <span class="kicker">Serie ${String(i+1).padStart(2,"0")} · ${foto(inSerie(id).length)}</span>
     <h2>${s.titolo}</h2><p>${s.sotto}</p>`;
-  document.getElementById("feed").innerHTML = inSerie(id).map(p => `
-    <figure class="plate ${p.o}" id="foto-${p.file}">
-      <img src="img/${p.file}.jpg" srcset="img/${p.file}.jpg 1600w, img/${p.file}-xl.jpg 2560w" sizes="(min-width: 1240px) 1200px, 100vw" alt="${altOf(p)}" loading="lazy">
-      <figcaption><span class="cap-left"><span class="num">${pad(p.n)}</span>${place(p)}</span><span class="when">${p.luogo ? quando(p) : ""}</span></figcaption>
-    </figure>`).join("");
+  document.getElementById("feed").innerHTML = thumbs(inSerie(id));
   const nx = SERIES[(i+1) % SERIES.length];
   document.getElementById("next").innerHTML = `<a class="back" href="#">← Tutte le serie</a><a href="#serie-${nx.id}">${nx.titolo} →</a>`;
 }
 
+/* griglia di miniature, usata sia nell'archivio sia dentro le serie */
+const thumbs = list => list.map(p => `
+    <a href="#serie-${p.serie}" data-open="${p.file}"><img src="img/${p.file}-s.jpg" alt="${altOf(p)}" loading="lazy"><span class="tag">${pad(p.n)}</span></a>`).join("");
 let filtro = "tutte";
+const filtrate = () => filtro==="tutte" ? PHOTOS : inSerie(filtro);
 function drawGrid(){
   document.getElementById("chips").innerHTML = [{id:"tutte",titolo:"Tutte"}, ...SERIES].map(s =>
     `<button type="button" id="chip-${s.id}" data-f="${s.id}" aria-pressed="${s.id===filtro}">${s.titolo}</button>`).join("");
-  document.getElementById("grid").innerHTML = PHOTOS.filter(p => filtro==="tutte" || p.serie===filtro).map(p => `
-    <a href="#serie-${p.serie}" data-open="${p.file}"><img src="img/${p.file}-s.jpg" alt="${altOf(p)}" loading="lazy"><span class="tag">${pad(p.n)}</span></a>`).join("");
+  document.getElementById("grid").innerHTML = thumbs(filtrate());
 }
 document.getElementById("chips").addEventListener("click", e => { const b=e.target.closest("button"); if(b){ filtro=b.dataset.f; drawGrid(); } });
 drawGrid();
@@ -539,6 +542,7 @@ function applyColors(s){
 }
 function route(){
   const h = location.hash.replace("#","");
+  const box = document.getElementById("lb"); if (!box.hidden) { box.hidden = true; document.body.style.overflow = ""; }
   const views = {home:"v-home", serie:"v-serie", archivio:"v-archivio", storie:"v-storie", info:"v-info"};
   let v = "home";
   if (h.startsWith("serie-") && SERIES.some(s => "serie-"+s.id === h)) { v = "serie"; showSerie(h.slice(6)); }
@@ -573,13 +577,12 @@ let x0 = null;
 document.getElementById("lb-stage").addEventListener("touchstart", e => x0 = e.touches[0].clientX, {passive:true});
 document.getElementById("lb-stage").addEventListener("touchend", e => { if (x0===null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx)>40) lbStep(dx<0?1:-1); x0=null; });
 document.getElementById("feed").addEventListener("click", e => {
-  const f = e.target.closest(".plate"); if (!f || e.target.tagName!=="IMG") return;
-  const file = f.id.replace("foto-",""); const serie = PHOTOS.find(p=>p.file===file).serie;
-  lbOpen(inSerie(serie), file);
+  const a = e.target.closest("[data-open]"); if (!a) return; e.preventDefault();
+  lbOpen(inSerie(location.hash.slice(7)), a.dataset.open);
 });
 document.getElementById("grid").addEventListener("click", e => {
   const a = e.target.closest("[data-open]"); if (!a) return; e.preventDefault();
-  lbOpen(PHOTOS.filter(p => filtro==="tutte" || p.serie===filtro), a.dataset.open);
+  lbOpen(filtrate(), a.dataset.open);
 });
 </script>
 
