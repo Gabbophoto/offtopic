@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://api.github.com">
+<title>offtopic · gestione foto</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300&family=Inter+Tight:wght@400;500&display=swap">
+<style>
+:root{--bg:#0b0b0a;--surface:#1b1a17;--fg:#ece8e1;--muted:#a09a8e;--line:#2f2c27;--accent:#e0a13c;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 "Inter Tight","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:transparent;border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:42px}
+button:hover:not(:disabled){border-color:var(--muted)}
+button:disabled{opacity:.4;cursor:default}
+button.main{background:var(--accent);border-color:var(--accent);color:#1a1206;font-weight:500}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.in{max-width:1200px;margin:0 auto;padding-inline:16px}
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.top{display:flex;align-items:center;gap:10px;padding-block:12px}
+.logo{font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:22px;color:var(--fg);text-decoration:none;margin-right:auto}
+.logo span{color:var(--accent)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{white-space:nowrap;color:var(--muted);flex:none}
+.tabs button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+#aiuto{color:var(--muted);margin:20px 0 14px}
+#griglia{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding-bottom:180px}
+.f{position:relative;aspect-ratio:4/5;padding:0;border:0;border-radius:0;overflow:hidden;background:var(--surface);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.f img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.f .n{position:absolute;left:8px;right:8px;bottom:6px;text-align:left;font-size:12px;text-shadow:0 1px 5px #000}
+.f .cop{position:absolute;left:8px;top:8px;font-size:11px;background:var(--bg);padding:2px 8px;border-radius:99px}
+.f[aria-pressed=true]{outline:3px solid var(--accent);outline-offset:-3px}
+.f[aria-pressed=true] img{opacity:.55}
+.f[aria-pressed=true]::after{content:"✓";position:absolute;right:8px;top:8px;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#1a1206;display:grid;place-items:center;font-weight:500}
+.fantasma{opacity:.25}
+#azioni{position:fixed;inset:auto 0 0;z-index:30;background:var(--surface);border-top:1px solid var(--line);padding-block:12px calc(12px + env(safe-area-inset-bottom,0px))}
+#azioni .in{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#quante{margin-right:auto;font-weight:500}
+#azioni select{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:9px 12px;min-height:42px;max-width:100%}
+#msg{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:40;background:var(--fg);color:var(--bg);padding:12px 18px;border-radius:12px;width:max-content;max-width:min(560px,calc(100vw - 32px))}
+body.scelte #msg{bottom:150px}
+dialog{background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:16px;padding:24px;width:min(520px,calc(100vw - 32px))}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+dialog h2{font-family:"Fraunces",Georgia,serif;font-weight:300;font-size:28px;line-height:1.1;margin:0 0 12px}
+dialog ol{padding-left:20px}dialog li{margin-bottom:10px}
+dialog input{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:16px}
+.riga{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+.nota{color:var(--muted);font-size:13px}
+@media (max-width:600px){#griglia{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.top button{padding-inline:12px}#azioni .in{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#azioni .in>*{flex:none}#quante{position:static;margin-right:4px}body.scelte #msg{bottom:96px}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <div class="top">
+    <a class="logo" href="./">off<span>topic</span></a>
+    <button type="button" id="annulla" disabled>Annulla</button>
+    <button type="button" id="pubblica" class="main" disabled>Pubblica</button>
+  </div>
+  <div class="tabs" id="tabs" role="group" aria-label="Serie"></div>
+</div></header>
+
+<main class="in">
+  <p id="aiuto">Carico le foto…</p>
+  <div id="griglia"></div>
+</main>
+
+<div id="azioni" hidden><div class="in">
+  <span id="quante"></span>
+  <button type="button" data-a="togli" class="main">Togli dal sito</button>
+  <button type="button" data-a="rimetti" class="main">Rimetti sul sito</button>
+  <select id="sposta" aria-label="Sposta in un'altra serie"></select>
+  <button type="button" data-a="inizio">All'inizio</button>
+  <button type="button" data-a="fine">Alla fine</button>
+  <button type="button" data-a="copertina">Copertina della serie</button>
+  <button type="button" data-a="home">Copertina del sito</button>
+  <button type="button" data-a="luogo">Luogo</button>
+  <button type="button" data-a="niente">Deseleziona</button>
+</div></div>
+
+<div id="msg" role="status" hidden></div>
+
+<dialog id="d-luogo"><form method="dialog">
+  <h2>Luogo</h2>
+  <input id="luogo" aria-label="Luogo" maxlength="80" placeholder="Per esempio: Alto Adige">
+  <p class="nota">Lascia vuoto per mostrare solo la data.</p>
+  <div class="riga"><button value="no" formnovalidate>Chiudi</button><button value="si" class="main" id="luogo-si">Salva</button></div>
+</form></dialog>
+
+<dialog id="d-chiave"><form method="dialog">
+  <h2>Serve la tua chiave</h2>
+  <p>Si fa una volta sola su ogni dispositivo. La chiave dice a GitHub che sei tu, così solo tu puoi cambiare il sito.</p>
+  <ol>
+    <li><a id="crea" target="_blank" rel="noopener">Apri questa pagina di GitHub</a>. È già compilata.</li>
+    <li>Alla voce <b>Repository access</b> scegli <b>Only select repositories</b> e poi <b>offtopic</b>.</li>
+    <li>In fondo premi <b>Generate token</b> e copia il codice che appare.</li>
+    <li>Incollalo qui sotto.</li>
+  </ol>
+  <input id="chiave" type="password" aria-label="Chiave" placeholder="github_pat_…" autocomplete="off">
+  <p class="nota">Resta salvata solo in questo browser. Non mandarla a nessuno, nemmeno in chat. Dura un anno, poi se ne crea una nuova.</p>
+  <div class="riga"><button value="no">Chiudi</button><button value="si" class="main">Salva e pubblica</button></div>
+</form></dialog>
+
+<script src="sortable.min.js"></script>
+<script>
+const REPO = "gabbophoto/offtopic";
+const API = `https://api.github.com/repos/${REPO}/contents/foto.json`;
+const CHIAVE = "offtopic-chiave", BOZZA = "offtopic-bozza";
+/* foto usate anche fuori dalle serie, direttamente in index.html */
+const ANCHE_IN = {p005:"Storie", p050:"Info"};
+const $ = id => document.getElementById(id);
+$("crea").href = "https://github.com/settings/personal-access-tokens/new?" + new URLSearchParams({
+  name:"offtopic", description:"Gestione foto del sito", target_name:"Gabbophoto", expires_in:"366", contents:"write"});
+
+let base = "";          // foto.json com'è online
+let dati = null;        // la versione che si sta modificando
+let passi = [];         // versioni precedenti, per Annulla
+let aperta = "";        // serie aperta, oppure "tolte"
+let scelte = new Set(); // file delle foto selezionate
+let occupato = false;
+
+/* una riga per foto, così la cronologia su GitHub resta leggibile */
+const scrivi = d => {
+  const righe = l => l.map(x => "    " + JSON.stringify(x)).join(",\n");
+  return `{\n  "copertina": ${JSON.stringify(d.copertina)},\n  "serie": [\n${righe(d.serie)}\n  ],\n  "foto": [\n${righe(d.foto)}\n  ]\n}\n`;
+};
+const inB64 = t => { let s = ""; for (const b of new TextEncoder().encode(t)) s += String.fromCharCode(b); return btoa(s); };
+const daB64 = b => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g, "")), c => c.charCodeAt(0)));
+const cambiato = () => scrivi(dati) !== base;
+const serieAperta = () => dati.serie.find(s => s.id === aperta);
+const lista = id => dati.foto.filter(p => id === "tolte" ? p.tolta : p.serie === id && !p.tolta);
+
+let timer;
+function avvisa(t, resta){
+  $("msg").textContent = t; $("msg").hidden = false;
+  clearTimeout(timer); if (!resta) timer = setTimeout(() => $("msg").hidden = true, 6000);
+}
+
+/* ---------- lettura e scrittura su GitHub ---------- */
+async function github(opz = {}){
+  const k = localStorage.getItem(CHIAVE);
+  const r = await fetch(API, {cache:"no-store", ...opz, headers:{Accept:"application/vnd.github+json", ...(k ? {Authorization:"Bearer " + k} : {})}});
+  if (!r.ok) throw Object.assign(new Error("GitHub " + r.status), {stato:r.status});
+  return r.json();
+}
+async function carica(){
+  try { base = daB64((await github()).content); }
+  catch {
+    const r = await fetch("foto.json", {cache:"no-store"});
+    if (!r.ok) throw new Error("foto.json " + r.status);
+    base = await r.text();
+  }
+  dati = JSON.parse(base); passi = [];
+  let b = null; try { b = JSON.parse(localStorage.getItem(BOZZA)); } catch {}
+  if (b && b.base === base && b.testo !== base) {
+    passi = [base]; dati = JSON.parse(b.testo);
+    avvisa("Ho ritrovato le modifiche che non avevi ancora pubblicato.");
+  } else localStorage.removeItem(BOZZA);
+  if (!aperta) aperta = dati.serie[0].id;
+  disegna();
+}
+async function pubblica(){
+  if (occupato || !cambiato()) return;
+  if (!localStorage.getItem(CHIAVE)) return chiediChiave();
+  occupato = true; stato(); avvisa("Pubblico…", true);
+  const testo = scrivi(dati);
+  try {
+    const ora = await github();
+    if (daB64(ora.content) !== base) {
+      avvisa("Nel frattempo il sito è stato cambiato da un'altra parte. Ricarica questa pagina e rifai le modifiche.", true);
+      return;
+    }
+    await github({method:"PUT", body:JSON.stringify({message:"Foto aggiornate da Gabriel dalla pagina di gestione", content:inB64(testo), sha:ora.sha})});
+    base = testo; passi = []; localStorage.removeItem(BOZZA);
+    avvisa("Fatto. Tra un paio di minuti lo vedi sul sito.");
+  } catch (e) {
+    if (e.stato === 401) { localStorage.removeItem(CHIAVE); $("msg").hidden = true; chiediChiave("La chiave non è valida o è scaduta"); }
+    else if (e.stato === 403 || e.stato === 404) { localStorage.removeItem(CHIAVE); $("msg").hidden = true; chiediChiave("Questa chiave non può modificare offtopic"); }
+    else if (e.stato === 409) avvisa("Il sito stava cambiando proprio ora. Riprova tra un attimo.", true);
+    else avvisa("Non sono riuscito a pubblicare. Controlla la connessione e riprova: le modifiche sono ancora qui.", true);
+  } finally { occupato = false; stato(); }
+}
+function chiediChiave(titolo = "Serve la tua chiave"){
+  $("d-chiave").querySelector("h2").textContent = titolo;
+  $("chiave").value = ""; $("d-chiave").returnValue = ""; $("d-chiave").showModal();
+}
+$("d-chiave").addEventListener("close", () => {
+  const k = $("chiave").value.trim(); $("chiave").value = "";
+  if ($("d-chiave").returnValue !== "si" || !k) return;
+  if (!/^[\x21-\x7e]+$/.test(k)) return avvisa("Il codice incollato non sembra una chiave. Copialo di nuovo da GitHub.");
+  localStorage.setItem(CHIAVE, k); pubblica();
+});
+
+/* ---------- modifiche ---------- */
+function modifica(fn){
+  if (occupato) return;
+  const prima = scrivi(dati); fn();
+  const dopo = scrivi(dati);
+  if (dopo !== prima) { passi.push(prima); salvaBozza(dopo); }
+  disegna();
+}
+function salvaBozza(testo){
+  try { testo === base ? localStorage.removeItem(BOZZA) : localStorage.setItem(BOZZA, JSON.stringify({base, testo})); } catch {}
+}
+/* rimette le foto della serie nell'ordine dato, senza toccare le altre */
+function riordina(files){
+  const nuovo = files.map(f => dati.foto.find(p => p.file === f)), dentro = new Set(files);
+  let i = 0; dati.foto = dati.foto.map(p => dentro.has(p.file) ? nuovo[i++] : p);
+}
+const AZIONI = {
+  togli(s){
+    s.forEach(p => p.tolta = true);
+    const altrove = s.filter(p => ANCHE_IN[p.file]).map(p => ANCHE_IN[p.file]);
+    avvisa(altrove.length ? `Tolta dalla serie. Compare ancora nella pagina ${altrove.join(" e ")}: per cambiarla lì scrivi a Claude.` : "Le ritrovi in “Tolte” se cambi idea.");
+  },
+  rimetti(s){ s.forEach(p => delete p.tolta); },
+  inizio(s){ const f = s.map(p => p.file); riordina([...f, ...lista(aperta).map(p => p.file).filter(x => !f.includes(x))]); },
+  fine(s){ const f = s.map(p => p.file); riordina([...lista(aperta).map(p => p.file).filter(x => !f.includes(x)), ...f]); },
+  copertina(s){ const x = serieAperta(); if (x.cover !== s[0].file) { x.cover = s[0].file; delete x.pos; } },
+  home(s){ dati.copertina = s[0].file; avvisa("Sarà la foto grande in apertura del sito."); }
+};
+$("azioni").addEventListener("click", e => {
+  const a = e.target.closest("[data-a]")?.dataset.a; if (!a) return;
+  const s = lista(aperta).filter(p => scelte.has(p.file));
+  if (a === "luogo") {
+    $("luogo").value = s.every(p => p.luogo === s[0].luogo) ? s[0].luogo : "";
+    $("d-luogo").returnValue = ""; $("d-luogo").showModal(); return;
+  }
+  scelte.clear();
+  if (a === "niente") disegna(); else modifica(() => AZIONI[a](s));
+});
+$("d-luogo").addEventListener("close", () => {
+  if ($("d-luogo").returnValue !== "si") return;
+  const s = lista(aperta).filter(p => scelte.has(p.file)); scelte.clear();
+  modifica(() => s.forEach(p => p.luogo = $("luogo").value.trim()));
+});
+/* Invio salva: senza questo il browser userebbe il primo pulsante, Chiudi */
+for (const [campo, dlg] of [["luogo","d-luogo"],["chiave","d-chiave"]])
+  $(campo).addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $(dlg).close("si"); } });
+$("sposta").addEventListener("change", e => {
+  const id = e.target.value; if (!id) return;
+  const s = lista(aperta).filter(p => scelte.has(p.file)); scelte.clear();
+  modifica(() => { s.forEach(p => p.serie = id); dati.foto = [...dati.foto.filter(p => !s.includes(p)), ...s]; });
+  avvisa(`Spostate in fondo a ${dati.serie.find(x => x.id === id).titolo}.`);
+});
+$("annulla").onclick = () => { if (occupato) return; dati = JSON.parse(passi.pop()); scelte.clear(); salvaBozza(scrivi(dati)); disegna(); };
+$("pubblica").onclick = pubblica;
+$("tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; aperta = b.dataset.s; scelte.clear(); disegna(); scrollTo(0, 0); });
+$("griglia").addEventListener("click", e => {
+  const f = e.target.closest(".f")?.dataset.f; if (!f || occupato) return;
+  scelte.has(f) ? scelte.delete(f) : scelte.add(f); segna();
+});
+
+/* ---------- disegno ---------- */
+function stato(){
+  $("pubblica").disabled = occupato || !cambiato();
+  $("annulla").disabled = occupato || !passi.length;
+  ordinabile.option("disabled", occupato || aperta === "tolte");
+}
+function segna(){
+  for (const b of $("griglia").children) b.setAttribute("aria-pressed", scelte.has(b.dataset.f));
+  const n = scelte.size, tolte = aperta === "tolte";
+  $("azioni").hidden = !n; document.body.classList.toggle("scelte", n > 0);
+  $("quante").textContent = n === 1 ? "1 foto scelta" : n + " foto scelte";
+  for (const b of $("azioni").querySelectorAll("[data-a]")) {
+    const a = b.dataset.a;
+    b.hidden = a === "niente" ? false : a === "rimetti" ? !tolte : tolte || ((a === "copertina" || a === "home") && n !== 1);
+  }
+  $("sposta").hidden = tolte;
+}
+function disegna(){
+  const barra = $("tabs").scrollLeft, tolte = aperta === "tolte";
+  const tab = (id, nome) => { const b = document.createElement("button"); b.type = "button"; b.dataset.s = id; b.textContent = `${nome} ${lista(id).length}`; b.setAttribute("aria-pressed", id === aperta); return b; };
+  $("tabs").replaceChildren(...dati.serie.map(s => tab(s.id, s.titolo)), tab("tolte", "Tolte"));
+  $("tabs").scrollLeft = barra;
+  $("sposta").replaceChildren(new Option("Sposta in…", ""), ...dati.serie.filter(s => s.id !== aperta).map(s => new Option(s.titolo, s.id)));
+  const l = lista(aperta), touch = matchMedia("(pointer:coarse)").matches;
+  $("aiuto").textContent = tolte
+    ? (l.length ? "Queste foto non si vedono sul sito. Toccane una per rimetterla." : "Qui finiscono le foto che togli dal sito.")
+    : (touch ? "Tieni premuta una foto e trascinala per spostarla. Toccala per sceglierla." : "Trascina una foto per spostarla. Cliccala per sceglierla, anche più di una.");
+  const cop = serieAperta()?.cover;
+  $("griglia").replaceChildren(...l.map(p => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "f"; b.dataset.f = p.file;
+    const num = "N° " + String(p.n).padStart(3, "0");
+    b.setAttribute("aria-label", "Foto " + num);
+    const im = new Image(); im.loading = "lazy"; im.alt = ""; im.draggable = false; im.src = `img/${p.file}-s.jpg`;
+    const n = document.createElement("span"); n.className = "n"; n.textContent = num + (p.luogo ? " · " + p.luogo : "");
+    b.append(im, n);
+    if (p.file === cop || p.file === dati.copertina) {
+      const c = document.createElement("span"); c.className = "cop"; c.textContent = p.file === dati.copertina ? "Copertina sito" : "Copertina"; b.append(c);
+    }
+    return b;
+  }));
+  segna(); stato();
+}
+const ordinabile = Sortable.create($("griglia"), {
+  animation:150, forceFallback:true, fallbackTolerance:5, delay:220, delayOnTouchOnly:true, touchStartThreshold:6, ghostClass:"fantasma", scrollSensitivity:90, scrollSpeed:14,
+  onEnd: e => { if (e.oldIndex !== e.newIndex) modifica(() => riordina([...$("griglia").children].map(b => b.dataset.f))); }
+});
+carica().catch(() => { $("aiuto").textContent = "Non riesco a caricare le foto. Controlla la connessione e ricarica la pagina."; });
+</script>
+</body>
+</html>
