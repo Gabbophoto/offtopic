@@ -8,3 +8,5 @@ Fotografie di Gabriel. Sito statico: `index.html` + `foto.json` + cartella `img/
 - `video.json` contiene i video di YouTube, nell'ordine del sito, più il link al canale. Un video per riga: `{"id":"<11 caratteri del link>","titolo":"…","luogo":"…","data":"AAAA-MM-GG"}`, con `"verticale":true` per i video in verticale. Finché l'elenco è vuoto la sezione Video non si vede. Non va messo in `foto.json`, perché `gestione.html` lo cancellerebbe.
 - `img/<id>.jpg` è la foto grande (1600 px), `img/<id>-xl.jpg` 2560 px, `img/<id>-s.jpg` la miniatura.
 - `sortable.min.js` è [SortableJS](https://github.com/SortableJS/Sortable) 1.15.7, licenza MIT.
+- Indirizzo: https://offtopicadventure.com (dominio su Cloudflare, sito su GitHub Pages). Il file `CNAME`, quando c'è, lo gestisce GitHub: non cancellarlo.
+- `robots.txt` e `sitemap.xml` servono ai motori di ricerca.
