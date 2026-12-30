@@ -117,6 +117,24 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .chips button[aria-pressed="true"]{color:var(--bg);background:var(--fg);border-color:var(--fg)}
 @media (max-width:760px){.series{grid-template-columns:minmax(0,1fr)}.serie-card .ph{aspect-ratio:4/3}}
 
+/* video: il primo grande, gli altri a coppie */
+.videos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,56px) clamp(16px,2.5vw,32px);padding-block:28px clamp(72px,10vw,140px)}
+.video-card{display:flex;flex-direction:column;gap:12px;text-decoration:none}
+.video-card:first-child{grid-column:1/-1}
+.video-card .ph{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--surface)}
+.video-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s ease,opacity .3s}
+.video-card:hover img{transform:scale(1.02);opacity:.85}
+.video-card .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border:1px solid rgba(255,255,255,.85);border-radius:50%;background:rgba(0,0,0,.35);display:grid;place-items:center;transition:background-color .3s}
+.video-card:hover .play{background:rgba(0,0,0,.6)}
+.video-card .play::before{content:"";margin-left:5px;border-left:16px solid #fff;border-block:10px solid transparent}
+.video-card h3{font-family:var(--display);font-weight:300;font-size:clamp(22px,2.2vw,28px);letter-spacing:-.01em;line-height:1.15;margin:0}
+.video-card:first-child h3{font-size:clamp(28px,3.6vw,46px);letter-spacing:-.02em}
+.video-card .riga{display:flex;justify-content:space-between;gap:16px;align-items:baseline;border-top:1px solid var(--line);padding-top:12px}
+@media (max-width:760px){.videos{grid-template-columns:minmax(0,1fr)}.video-card .riga{flex-wrap:wrap;gap:4px 16px}}
+.lb-stage iframe{border:0;display:block;background:#000;width:min(100%,calc((100dvh - 150px)*16/9));aspect-ratio:16/9;max-height:100%}
+.lb-stage.verticale iframe{width:min(100%,calc((100dvh - 150px)*9/16));aspect-ratio:9/16}
+.lb-cap a{white-space:nowrap}
+
 /* schermo intero */
 .lb{position:fixed;inset:0;z-index:50;background:var(--lb,#050505);color:#ece8e1;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:calc(env(safe-area-inset-top,0px) + 8px) max(12px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 14px) max(12px,env(safe-area-inset-left,0px))}
 .lb[hidden]{display:none!important}
@@ -150,7 +168,8 @@ footer .logo{font-size:16px}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .stories{grid-template-columns:minmax(0,1fr)}
   .plate figcaption{flex-direction:column;gap:6px}
-  nav{gap:14px}
+  nav{gap:clamp(8px,2.8vw,14px)}
+  nav a{font-size:11px;letter-spacing:.07em}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -164,6 +183,7 @@ footer .logo{font-size:16px}
     <nav aria-label="Sezioni">
       <a href="#" data-nav="home">Foto</a>
       <a href="#archivio" data-nav="archivio">Archivio</a>
+      <a href="#video" data-nav="video" id="nav-video" hidden>Video</a>
       <a href="#storie" data-nav="storie">Storie</a>
       <a href="#info" data-nav="info">Info</a>
     </nav>
@@ -195,6 +215,14 @@ footer .logo{font-size:16px}
       <div class="section-head" style="border-top:0;padding-top:40px"><h2>Archivio</h2><span class="count" id="count2"></span></div>
       <div class="chips" id="chips" role="group" aria-label="Filtra per serie"></div>
       <div class="grid" id="grid"></div>
+    </div></div>
+  </section>
+
+  <!-- VIDEO: compare da sola quando in video.json c'è almeno un video -->
+  <section class="view" id="v-video" hidden>
+    <div class="wrap"><div class="inner">
+      <div class="section-head" style="border-top:0;padding-top:40px"><h2>Video</h2><a class="back" id="canale" target="_blank" rel="noopener" hidden>Canale YouTube ↗</a></div>
+      <div class="videos" id="videos"></div>
     </div></div>
   </section>
 
@@ -240,6 +268,12 @@ footer .logo{font-size:16px}
   <div class="lb-cap" id="lb-cap"></div>
 </div>
 
+<div class="lb" id="vb" hidden role="dialog" aria-modal="true" aria-label="Video">
+  <div class="lb-top"><span class="num">Video</span><button type="button" id="vb-close">Chiudi ✕</button></div>
+  <div class="lb-stage" id="vb-stage"></div>
+  <div class="lb-cap" id="vb-cap"></div>
+</div>
+
 <footer class="wrap">
   <div class="inner">
     <span class="logo">off<span>topic</span></span>
@@ -250,7 +284,10 @@ footer .logo{font-size:16px}
 <script type="module">
 /* Serie e foto stanno in foto.json, che si modifica dalla pagina gestione.html.
    L'ordine delle foto nel file è l'ordine sul sito. tolta:true = nascosta. */
-const DATI = await fetch("foto.json", {cache:"no-cache"}).then(r => { if (!r.ok) throw new Error("foto.json " + r.status); return r.json(); });
+const leggi = f => fetch(f, {cache:"no-cache"}).then(r => { if (!r.ok) throw new Error(f + " " + r.status); return r.json(); });
+/* i video stanno in video.json; se manca o è rotto, il resto del sito funziona lo stesso */
+const [DATI, DATI_VIDEO] = await Promise.all([leggi("foto.json"), leggi("video.json").catch(() => ({}))]);
+const VIDEO = (DATI_VIDEO.video || []).filter(v => /^[\w-]{11}$/.test(v.id));
 const visibili = DATI.foto.filter(p => !p.tolta);
 const SERIES = DATI.serie.filter(s => visibili.some(p => p.serie === s.id));
 const PHOTOS = SERIES.flatMap(s => visibili.filter(p => p.serie === s.id));
@@ -320,6 +357,46 @@ function fitCaptions(){
 }
 addEventListener("resize",fitCaptions);
 
+/* video: YouTube si carica solo quando si preme play, e il video resta dentro il sito */
+const infoVideo = v => [v.luogo, quando(v)].filter(Boolean).map(esc).join(" · ");
+document.getElementById("nav-video").hidden = !VIDEO.length;
+if (/^https:\/\//.test(DATI_VIDEO.canale || "")) { const c = document.getElementById("canale"); c.href = DATI_VIDEO.canale; c.hidden = false; }
+document.getElementById("videos").innerHTML = VIDEO.map(v => `
+  <a class="video-card" href="https://www.youtube.com/watch?v=${v.id}" data-video="${v.id}">
+    <div class="ph"><img src="https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg" data-riserva="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy"><span class="play"></span></div>
+    <div class="riga"><h3>${esc(v.titolo)}</h3><span class="when">${infoVideo(v)}</span></div>
+  </a>`).join("");
+/* non tutti i video hanno l'anteprima grande: YouTube risponde con un'immagine grigia di 120 px */
+document.querySelectorAll("#videos img").forEach(im => {
+  const riserva = () => { if (im.dataset.riserva) { im.src = im.dataset.riserva; delete im.dataset.riserva; } };
+  const controlla = () => { if (im.naturalWidth <= 120) riserva(); };
+  im.addEventListener("error", riserva); im.addEventListener("load", controlla);
+  if (im.complete) controlla();
+});
+const vb = document.getElementById("vb");
+let vbDa = null;
+function vbOpen(v, da){
+  vbDa = da;
+  const f = document.createElement("iframe");
+  f.title = v.titolo; f.allow = "autoplay; fullscreen; encrypted-media; picture-in-picture"; f.allowFullscreen = true;
+  f.referrerPolicy = "strict-origin-when-cross-origin"; /* senza, YouTube rifiuta il video */
+  f.src = `https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&playsinline=1&rel=0`;
+  const st = document.getElementById("vb-stage"); st.classList.toggle("verticale", !!v.verticale); st.replaceChildren(f);
+  document.getElementById("vb-cap").innerHTML = `<span class="cap-left"><span class="place">${esc(v.titolo)}</span><span class="when">${infoVideo(v)}</span></span><a class="back" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">YouTube ↗</a>`;
+  vb.hidden = false; document.body.style.overflow = "hidden"; document.getElementById("vb-close").focus();
+}
+function vbClose(){
+  if (vb.hidden) return;
+  document.getElementById("vb-stage").replaceChildren(); /* togliere il lettore ferma il video */
+  vb.hidden = true; document.body.style.overflow = ""; vbDa?.focus();
+}
+document.getElementById("vb-close").onclick = vbClose;
+addEventListener("keydown", e => { if (e.key === "Escape") vbClose(); });
+document.getElementById("videos").addEventListener("click", e => {
+  const a = e.target.closest("[data-video]"); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault();
+  vbOpen(VIDEO.find(v => v.id === a.dataset.video), a);
+});
+
 function applyColors(s){
   const r = document.documentElement.style;
   for (const t of ["bg","fg","muted","accent"]) { if (s) r.setProperty("--"+t, s[t]); else r.removeProperty("--"+t); }
@@ -329,10 +406,11 @@ function applyColors(s){
 function route(){
   const h = location.hash.replace("#","");
   const box = document.getElementById("lb"); if (!box.hidden) { box.hidden = true; document.body.style.overflow = ""; }
-  const views = {home:"v-home", serie:"v-serie", archivio:"v-archivio", storie:"v-storie", info:"v-info"};
+  vbClose();
+  const views = {home:"v-home", serie:"v-serie", archivio:"v-archivio", video:"v-video", storie:"v-storie", info:"v-info"};
   let v = "home";
   if (h.startsWith("serie-") && SERIES.some(s => "serie-"+s.id === h)) { v = "serie"; showSerie(h.slice(6)); }
-  else if (views[h]) v = h;
+  else if (views[h] && (h !== "video" || VIDEO.length)) v = h;
   for (const k in views) document.getElementById(views[k]).hidden = (k!==v);
   applyColors(v==="serie" ? SERIES.find(s=>"serie-"+s.id===h) : null);
   const nav = v === "serie" ? "home" : v;
