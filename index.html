@@ -373,7 +373,7 @@ document.getElementById("videos").innerHTML = VIDEO.map(v => `
 /* non tutti i video hanno l'anteprima grande: YouTube risponde con un'immagine grigia di 120 px */
 document.querySelectorAll("#videos img").forEach(im => {
   const riserva = () => { if (im.dataset.riserva) { im.src = im.dataset.riserva; delete im.dataset.riserva; } };
-  const controlla = () => { if (im.naturalWidth <= 120) riserva(); };
+  const controlla = () => { if (im.naturalWidth > 120) return; if (im.dataset.riserva) riserva(); else im.hidden = true; }; /* video privato: nessuna anteprima, resta il riquadro scuro */
   im.addEventListener("error", riserva); im.addEventListener("load", controlla);
   if (im.complete) controlla();
 });
