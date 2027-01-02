@@ -18,9 +18,9 @@
     ],
     "selvatico": [
       {"id": "a-quattro-zampe", "titolo": "A quattro zampe", "foto": ["p154", "p160", "p071", "p139", "p072", "p105", "p106", "p077", "p107", "p141", "p075", "p066", "p044", "p079"]},
-      {"id": "in-volo", "titolo": "In volo", "foto": ["p078", "p108", "p125", "p127", "p126", "p164", "p161", "p056", "p070", "p091", "p088", "p053", "p163", "p057", "p015", "p055", "p020"]},
+      {"id": "in-volo", "titolo": "In volo", "foto": ["p078", "p108", "p125", "p127", "p126", "p164", "p161", "p056", "p070", "p091", "p088", "p053", "p163", "p057", "p015", "p055", "p020", "p238"]},
       {"id": "tra-i-rami", "titolo": "Tra i rami", "foto": ["p186", "p059", "p234", "p063", "p065", "p219", "p049", "p060", "p061", "p051", "p124", "p162"]},
-      {"id": "acqua-e-canneto", "titolo": "Acqua e canneto", "foto": ["p213", "p067", "p054", "p064", "p133", "p150", "p073"]},
+      {"id": "acqua-e-canneto", "titolo": "Acqua e canneto", "foto": ["p213", "p067", "p054", "p064", "p133", "p150", "p073", "p030"]},
       {"id": "su-un-sasso", "titolo": "Su un sasso", "foto": ["p235", "p232", "p165", "p147", "p146", "p074", "p169", "p062", "p140"]}
     ],
     "bianco": [
@@ -33,10 +33,10 @@
       {"id": "insetti", "titolo": "Insetti", "foto": ["p092", "p094", "p093", "p203", "p149"]}
     ],
     "sud": [
-      {"id": "mare", "titolo": "Mare", "foto": ["p030", "p028", "p029", "p236", "p246", "p248", "p247", "p239"]},
+      {"id": "mare", "titolo": "Mare", "foto": ["p028", "p029", "p236", "p246", "p248", "p247", "p239"]},
       {"id": "alberi-e-palme", "titolo": "Alberi e palme", "foto": ["p052", "p047", "p016", "p014", "p048", "p039", "p050", "p242", "p237", "p245"]},
       {"id": "muri", "titolo": "Muri e campanili", "foto": ["p013", "p017", "p037", "p243", "p241"]},
-      {"id": "colline", "titolo": "Colline", "foto": ["p244", "p238", "p240"]}
+      {"id": "colline", "titolo": "Colline", "foto": ["p244", "p240"]}
     ],
     "fuori-quota": [
       {"id": "londra", "titolo": "Londra", "luoghi": ["Londra"], "foto": ["p210", "p179", "p200", "p197", "p190", "p193", "p187", "p204", "p208", "p205", "p209", "p175", "p183"]},

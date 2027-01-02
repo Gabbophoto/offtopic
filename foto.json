@@ -175,7 +175,6 @@
     {"n":139,"file":"p047","serie":"sud","luogo":"Creta","data":"2025-08","o":"p","c":48},
     {"n":127,"file":"p016","serie":"sud","luogo":"Creta","data":"2025-08","o":"p","c":92},
     {"n":126,"file":"p014","serie":"sud","luogo":"Creta","data":"2025-08","o":"p","c":100},
-    {"n":135,"file":"p030","serie":"sud","luogo":"","data":"2025-08","o":"l","c":101,"specie":"Cormorano","latino":"Phalacrocorax carbo"},
     {"n":125,"file":"p013","serie":"sud","luogo":"Creta","data":"2025-08","o":"p","c":106},
     {"n":140,"file":"p048","serie":"sud","luogo":"Creta","data":"2025-08","o":"p","c":107},
     {"n":128,"file":"p017","serie":"sud","luogo":"Creta","data":"2025-08","o":"l","c":110},
@@ -191,7 +190,6 @@
     {"n":217,"file":"p244","serie":"sud","luogo":"Creta","data":"2025-08","o":"l","c":1007},
     {"n":214,"file":"p241","serie":"sud","luogo":"Creta","data":"2025-08","o":"l","c":1008},
     {"n":209,"file":"p236","serie":"sud","luogo":"Creta","data":"2025-08","o":"p","c":1009},
-    {"n":211,"file":"p238","serie":"sud","luogo":"","data":"2025-08","o":"l","c":1010,"specie":"Grifone","latino":"Gyps fulvus"},
     {"n":219,"file":"p246","serie":"sud","luogo":"Creta","data":"2025-08","o":"l","c":1011},
     {"n":221,"file":"p248","serie":"sud","luogo":"Creta","data":"2025-08","o":"p","c":1012},
     {"n":220,"file":"p247","serie":"sud","luogo":"Creta","data":"2025-08","o":"p","c":1013},
@@ -257,6 +255,8 @@
     {"n":266,"file":"p293","serie":"fuori-quota","luogo":"Venezia","data":"2024-03","o":"p","c":1058},
     {"n":267,"file":"p294","serie":"fuori-quota","luogo":"Strasburgo","data":"2025-04","o":"p","c":1059},
     {"n":88,"file":"p117","serie":"bianco-nero","luogo":"","data":"2025-01","o":"l","c":150,"specie":"Ermellino","latino":"Mustela erminea"},
-    {"n":149,"file":"p218","serie":"bianco-nero","luogo":"","data":"2025-08","o":"p","c":182}
+    {"n":149,"file":"p218","serie":"bianco-nero","luogo":"","data":"2025-08","o":"p","c":182},
+    {"n":135,"file":"p030","serie":"selvatico","luogo":"","data":"2025-08","o":"l","c":101,"specie":"Cormorano","latino":"Phalacrocorax carbo"},
+    {"n":211,"file":"p238","serie":"selvatico","luogo":"","data":"2025-08","o":"l","c":1010,"specie":"Grifone","latino":"Gyps fulvus"}
   ]
 }
