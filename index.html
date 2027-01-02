@@ -74,6 +74,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .plate figcaption{width:100%;max-width:var(--w,100%);display:flex;justify-content:space-between;gap:16px;align-items:baseline;border-top:1px solid var(--line);padding-top:12px}
 .num{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--accent);white-space:nowrap}
 .place{font-family:var(--display);font-size:20px;font-weight:300;font-style:italic}
+.specie{font-style:normal}.specie i{opacity:.75}
 .place.todo{color:var(--muted)}
 .when{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
 .cap-left{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;min-width:0}
@@ -300,7 +301,9 @@ const pad = n => "N° " + String(n).padStart(3,"0");
 const MESI=["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
 const quando = p => p.data ? MESI[+p.data.slice(5,7)-1]+" "+p.data.slice(0,4) : "";
 const place = p => p.luogo ? `<span class="place">${esc(p.luogo)}</span>` : `<span class="place">${quando(p) || "&nbsp;"}</span>`;
-const altOf = p => SERIES.find(s=>s.id===p.serie).titolo + ", fotografia " + pad(p.n);
+/* animali e fiori: nome italiano e latino, poi il luogo se c'è */
+const nome = p => p.specie ? `<span class="place specie">${esc(p.specie)}${p.latino ? ` <i lang="la">${esc(p.latino)}</i>` : ""}${p.luogo ? " · " + esc(p.luogo) : ""}</span>` : place(p);
+const altOf = p => (p.specie ? p.specie + ", " : "") + SERIES.find(s=>s.id===p.serie).titolo + ", fotografia " + pad(p.n);
 const inSerie = id => PHOTOS.filter(p => p.serie === id);
 /* se la copertina scelta non è più nella serie, si usa la prima foto */
 const coverDi = s => { const l = inSerie(s.id); return (l.find(p => p.file === s.cover) || l[0]).file; };
@@ -432,7 +435,7 @@ function lbShow(){
   const p = lbList[lbI];
   const im = document.getElementById("lb-img"); im.src = `img/${p.file}${(innerWidth*(devicePixelRatio||1))>1700 ? "-xl" : ""}.jpg`; im.alt = altOf(p);
   document.getElementById("lb-pos").textContent = `${lbI+1} / ${lbList.length}`;
-  document.getElementById("lb-cap").innerHTML = `<span class="cap-left"><span class="num">${pad(p.n)}</span>${place(p)}</span><span class="when">${p.luogo ? quando(p) : ""}</span>`;
+  document.getElementById("lb-cap").innerHTML = `<span class="cap-left"><span class="num">${pad(p.n)}</span>${nome(p)}</span><span class="when">${p.specie || p.luogo ? quando(p) : ""}</span>`;
 }
 function lbOpen(list, file){ lbList = list; lbI = Math.max(0, list.findIndex(p=>p.file===file)); lbShow(); lb.hidden = false; document.body.style.overflow="hidden"; document.getElementById("lb-close").focus(); }
 function lbClose(){ lb.hidden = true; document.body.style.overflow=""; }
