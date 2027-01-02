@@ -299,7 +299,7 @@ const pad = n => "N° " + String(n).padStart(3,"0");
 const MESI=["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
 const quando = p => p.data ? MESI[+p.data.slice(5,7)-1]+" "+p.data.slice(0,4) : "";
 /* didascalia: specie e nome latino se ci sono, poi il luogo; se non c'è niente, mese e anno */
-const place = p => (p.specie ? `<span class="specie">${esc(p.specie)}</span>` : "") + (p.latino ? `<span class="place">${esc(p.latino)}</span>` : "")
+const place = p => (p.specie ? `<span class="specie">${esc(p.specie)}</span>` : "") + (p.latino ? `<span class="place" lang="la">${esc(p.latino)}</span>` : "")
   + (p.luogo ? `<span class="${p.latino ? "when" : "place"}">${esc(p.luogo)}</span>` : "") || `<span class="place">${quando(p) || "&nbsp;"}</span>`;
 const altOf = p => esc(p.specie || SERIES.find(s=>s.id===p.serie).titolo) + ", fotografia " + pad(p.n);
 const inSerie = id => PHOTOS.filter(p => p.serie === id);
