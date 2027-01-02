@@ -137,6 +137,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .lb-stage iframe{border:0;display:block;background:#000;width:min(100%,calc((100dvh - 150px)*16/9));aspect-ratio:16/9;max-height:100%}
 .lb-stage.verticale iframe{width:min(100%,calc((100dvh - 150px)*9/16));aspect-ratio:9/16}
 .lb-cap a{white-space:nowrap}
+.dett{text-transform:none} /* i gradi si scrivono minuscoli: 5c, non 5C */
 
 /* schermo intero */
 .lb{position:fixed;inset:0;z-index:50;background:var(--lb,#050505);color:#ece8e1;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:calc(env(safe-area-inset-top,0px) + 8px) max(12px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 14px) max(12px,env(safe-area-inset-left,0px))}
@@ -361,7 +362,7 @@ function fitCaptions(){
 addEventListener("resize",fitCaptions);
 
 /* video: YouTube si carica solo quando si preme play, e il video resta dentro il sito */
-const infoVideo = v => [v.luogo, quando(v)].filter(Boolean).map(esc).join(" · ");
+const infoVideo = v => [v.luogo && esc(v.luogo), v.dettagli && `<span class="dett">${esc(v.dettagli)}</span>`, quando(v)].filter(Boolean).join(" · ");
 document.getElementById("nav-video").hidden = !VIDEO.length;
 if (/^https:\/\//.test(DATI_VIDEO.canale || "")) { const c = document.getElementById("canale"); c.href = DATI_VIDEO.canale; c.hidden = false; }
 document.getElementById("videos").innerHTML = VIDEO.map(v => `
@@ -372,7 +373,7 @@ document.getElementById("videos").innerHTML = VIDEO.map(v => `
 /* non tutti i video hanno l'anteprima grande: YouTube risponde con un'immagine grigia di 120 px */
 document.querySelectorAll("#videos img").forEach(im => {
   const riserva = () => { if (im.dataset.riserva) { im.src = im.dataset.riserva; delete im.dataset.riserva; } };
-  const controlla = () => { if (im.naturalWidth <= 120) riserva(); };
+  const controlla = () => { if (im.naturalWidth > 120) return; if (im.dataset.riserva) riserva(); else im.hidden = true; }; /* video privato: nessuna anteprima, resta il riquadro scuro */
   im.addEventListener("error", riserva); im.addEventListener("load", controlla);
   if (im.complete) controlla();
 });
