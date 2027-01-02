@@ -246,6 +246,14 @@
     {"n":254,"file":"p281","serie":"fuori-quota","luogo":"Basilea","data":"2025-04","o":"p","c":1046},
     {"n":255,"file":"p282","serie":"fuori-quota","luogo":"Basilea","data":"2025-04","o":"p","c":1047},
     {"n":256,"file":"p283","serie":"fuori-quota","luogo":"Basilea","data":"2025-04","o":"p","c":1048},
+    {"n":258,"file":"p285","serie":"fuori-quota","luogo":"Vienna","data":"2024-02","o":"l","c":1050},
+    {"n":259,"file":"p286","serie":"fuori-quota","luogo":"Vienna","data":"2024-02","o":"l","c":1051},
+    {"n":260,"file":"p287","serie":"fuori-quota","luogo":"Roma","data":"2024-04","o":"p","c":1052},
+    {"n":261,"file":"p288","serie":"fuori-quota","luogo":"Londra","data":"2024-08","o":"p","c":1053},
+    {"n":262,"file":"p289","serie":"fuori-quota","luogo":"Strasburgo","data":"2025-04","o":"p","c":1054},
+    {"n":263,"file":"p290","serie":"fuori-quota","luogo":"Strasburgo","data":"2025-04","o":"p","c":1055},
+    {"n":264,"file":"p291","serie":"fuori-quota","luogo":"Strasburgo","data":"2025-04","o":"l","c":1056},
+    {"n":265,"file":"p292","serie":"fuori-quota","luogo":"Colmar","data":"2025-04","o":"p","c":1057},
     {"n":88,"file":"p117","serie":"bianco-nero","luogo":"","data":"2025-01","o":"l","c":150},
     {"n":149,"file":"p218","serie":"bianco-nero","luogo":"","data":"2025-08","o":"p","c":182}
   ]
