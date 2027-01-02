@@ -111,7 +111,7 @@ const REPO = "Gabbophoto/offtopic";
 const API = `https://api.github.com/repos/${REPO}/contents/foto.json`;
 const CHIAVE = "offtopic-chiave", BOZZA = "offtopic-bozza";
 /* foto usate anche fuori dalle serie, direttamente in index.html */
-const ANCHE_IN = {p005:"Storie", p050:"Info"};
+const ANCHE_IN = {p050:"Info"};
 const $ = id => document.getElementById(id);
 $("crea").href = "https://github.com/settings/personal-access-tokens/new?" + new URLSearchParams({
   name:"offtopic", description:"Gestione foto del sito", target_name:"Gabbophoto", expires_in:"366", contents:"write"});
@@ -221,7 +221,7 @@ const AZIONI = {
   inizio(s){ const f = s.map(p => p.file); riordina([...f, ...lista(aperta).map(p => p.file).filter(x => !f.includes(x))]); },
   fine(s){ const f = s.map(p => p.file); riordina([...lista(aperta).map(p => p.file).filter(x => !f.includes(x)), ...f]); },
   copertina(s){ const x = serieAperta(); if (x.cover !== s[0].file) { x.cover = s[0].file; delete x.pos; } },
-  home(s){ dati.copertina = s[0].file; avvisa("Sarà la foto grande in apertura del sito."); }
+  home(s){ dati.copertina = s[0].file; avvisa("Sarà la prima foto che scorre in apertura del sito."); }
 };
 $("azioni").addEventListener("click", e => {
   const a = e.target.closest("[data-a]")?.dataset.a; if (!a) return;

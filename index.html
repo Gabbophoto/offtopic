@@ -35,6 +35,7 @@ img{max-width:100%}
 }
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--fg);transition:background-color .7s ease,color .7s ease;font-family:var(--text);font-size:15px;line-height:1.55;margin:0;-webkit-font-smoothing:antialiased}
+body.home{transition:none}
 a{color:inherit}
 .wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .inner{max-width:1200px;margin:0 auto}
@@ -50,50 +51,64 @@ nav a{font-size:12px;text-transform:uppercase;letter-spacing:.14em;text-decorati
 nav a:hover,nav a:focus-visible,nav a[aria-current="page"]{color:var(--fg);border-color:var(--accent)}
 a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
-/* copertina */
-.cover{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:end;padding-block:clamp(28px,6vw,72px)}
-.cover figure{margin:0}
-.cover img{display:block;width:auto;max-width:100%;height:auto;max-height:80vh}
-.cover-text{display:flex;flex-direction:column;gap:20px;padding-bottom:8px}
+#storie-qui{scroll-margin-top:40px}
 .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
-.cover h1{font-family:var(--display);font-weight:300;font-size:clamp(56px,9vw,128px);line-height:.9;letter-spacing:-.035em;margin:0}
-.cover h1 em{font-style:italic;color:var(--accent)}
-.cover p{color:var(--muted);max-width:34ch;margin:0;font-size:16px}
-.cover .rule{height:1px;background:var(--line);width:100%}
-.cover .cap{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+/* apertura: foto a tutto schermo che scorrono da sole o con il dito */
+.hero{position:relative;margin-top:-63px;height:100svh;min-height:520px;background:#0b0b0a;color:#f4f1ea}
+.slides{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;height:100%;margin:0;scroll-snap-align:start;scroll-snap-stop:always}
+.slide img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%);display:block}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#0b0b0a99,#0b0b0a00 22%),linear-gradient(0deg,#0b0b0a 0,#0b0b0acc 16%,#0b0b0a00 58%)}
+.hero-text{position:absolute;inset:auto 0 0;z-index:2;padding-bottom:clamp(20px,4vh,44px);pointer-events:none}
+.hero h1{font-family:var(--display);font-weight:300;font-size:clamp(72px,13vw,200px);line-height:.86;letter-spacing:-.035em;margin:0 0 clamp(18px,3vh,30px)}
+.hero h1 em{font-style:italic}
+.hero-riga{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px}
+.hero-riga .place{color:inherit}
+.hero-ctl{display:flex;align-items:center;gap:2px;pointer-events:auto;font-family:var(--mono);font-size:12px;letter-spacing:.1em}
+.hero-ctl button{font:inherit;font-size:18px;color:inherit;background:none;border:0;min-width:44px;height:44px;cursor:pointer;opacity:.85}
+.hero-ctl button:hover{opacity:1}
+body.home header.bar{transition:background-color .3s,border-color .3s}
+body.home.cima header.bar{--muted:#f4f1eacc;background:transparent;border-color:transparent;backdrop-filter:none}
 
 /* feed */
 .section-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-top:1px solid var(--line);padding-block:18px 0}
 .section-head h2{font-family:var(--display);font-weight:300;font-size:28px;margin:0;letter-spacing:-.01em}
 .section-head .count{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.1em}
-.feed{display:flex;flex-direction:column;gap:clamp(72px,12vw,160px);padding-block:clamp(48px,8vw,96px) clamp(72px,10vw,140px)}
-.plate{margin:0;display:flex;flex-direction:column;gap:16px}
-.plate img{display:block;max-width:100%;height:auto;max-height:86vh;width:auto;margin:0 auto}
-.plate.l img{width:100%;max-height:none}
-.plate.p{align-items:center}
-.plate figcaption{width:100%;max-width:var(--w,100%);display:flex;justify-content:space-between;gap:16px;align-items:baseline;border-top:1px solid var(--line);padding-top:12px}
 .num{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--accent);white-space:nowrap}
 .place{font-family:var(--display);font-size:20px;font-weight:300;font-style:italic}
-.specie{font-style:normal}.specie i{opacity:.75}
-.place.todo{color:var(--muted)}
+.specie{font-family:var(--display);font-size:20px;font-weight:300}
 .when{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
-.cap-left{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;min-width:0}
+.cap-left{display:flex;gap:4px 16px;align-items:baseline;flex-wrap:wrap;min-width:0}
 
 /* archivio */
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding-block:28px 96px}
-#feed{padding-block:clamp(32px,5vw,56px) clamp(48px,7vw,88px)}
+#feed{padding-bottom:clamp(48px,7vw,88px)}
 .grid a{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;background:var(--surface)}
 .grid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease,opacity .3s}
 .grid a:hover img{transform:scale(1.03);opacity:.85}
 .grid .tag{position:absolute;left:10px;bottom:8px;font-family:var(--mono);font-size:11px;color:#fff;letter-spacing:.1em;text-shadow:0 1px 6px rgba(0,0,0,.7)}
 
-/* storie */
-.stories{padding-block:40px 120px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
-.stories img{width:100%;display:block}
-.stories h3{font-family:var(--display);font-weight:300;font-size:clamp(32px,4.5vw,54px);line-height:1.02;letter-spacing:-.02em;margin:10px 0 16px;text-wrap:balance}
-.stories p{color:var(--muted);max-width:48ch;margin:0 0 14px}
-.badge{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--line);padding:4px 8px;color:var(--muted)}
+/* archivio: un indice ordinato, una fascia per storia con miniature tutte uguali */
+.fascia{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px clamp(20px,4vw,56px);border-top:1px solid var(--line);padding-block:20px clamp(40px,5vw,64px)}
+.fascia h3{font-family:var(--display);font-weight:300;font-size:26px;letter-spacing:-.01em;line-height:1.1;margin:0}
+.fascia h3 a{text-decoration:none}.fascia h3 a:hover{color:var(--accent)}
+.fascia small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--muted);margin-top:8px}
+.provini{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px}
+.provini a{aspect-ratio:1;overflow:hidden;background:var(--surface);cursor:zoom-in}
+.provini img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .3s}
+.provini a:hover img{opacity:.7}
+@media (max-width:760px){.fascia{grid-template-columns:minmax(0,1fr)}.fascia small{display:inline;margin-left:10px}.provini{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}}
 
+/* sotto-storie */
+.indice{display:flex;flex-wrap:wrap;gap:4px 26px;padding-top:clamp(20px,3vw,32px)}
+.indice button{font:inherit;font-family:var(--display);font-size:20px;font-weight:300;background:none;border:0;color:var(--fg);padding:8px 0;cursor:pointer}
+.indice button:hover{color:var(--accent)}
+.indice small,.capitolo small{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.06em;margin-left:7px}
+.capitolo{scroll-margin-top:64px;padding-top:clamp(40px,6vw,76px)}
+.capitolo h3{font-family:var(--display);font-weight:300;font-size:clamp(30px,4vw,48px);letter-spacing:-.02em;line-height:1;margin:0;border-top:1px solid var(--line);padding-top:16px}
+.capitolo .grid{padding-block:22px 0}
+.serie-card .dentro{color:var(--muted);font-size:14px;max-width:none}
 /* serie */
 .series{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.5vw,32px);padding-block:32px clamp(72px,10vw,140px)}
 .serie-card{display:flex;flex-direction:column;gap:14px;text-decoration:none}
@@ -116,9 +131,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .next{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding-block:24px 96px}
 .next a{text-decoration:none;font-family:var(--display);font-size:24px;font-weight:300}
 .next a:hover{color:var(--accent)}
-.chips{display:flex;gap:8px;flex-wrap:wrap;padding-top:20px}
-.chips button{font:inherit;font-size:12px;letter-spacing:.08em;background:transparent;color:var(--muted);border:1px solid var(--line);padding:6px 12px;border-radius:999px;cursor:pointer}
-.chips button[aria-pressed="true"]{color:var(--bg);background:var(--fg);border-color:var(--fg)}
 @media (max-width:760px){.series{grid-template-columns:minmax(0,1fr)}.serie-card .ph{aspect-ratio:4/3}}
 
 /* video: il primo grande, gli altri a coppie */
@@ -153,7 +165,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .lb button:hover{color:var(--accent)}
 .lb .arrow{position:absolute;top:50%;transform:translateY(-50%);font-size:28px;font-family:var(--display);padding:16px;opacity:.7}
 .lb .prev{left:0}.lb .next-b{right:0}
-.plate img,.grid a{cursor:zoom-in}
+.grid a{cursor:zoom-in}
 /* info */
 .info{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);padding-block:40px 120px;align-items:start}
 .info img{width:100%;display:block}
@@ -168,11 +180,7 @@ footer .logo{font-size:16px}
 .view[hidden]{display:none!important}
 
 @media (max-width:760px){
-  .cover{grid-template-columns:minmax(0,1fr)}
-  .cover-text{order:-1}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .stories{grid-template-columns:minmax(0,1fr)}
-  .plate figcaption{flex-direction:column;gap:6px}
   nav{gap:clamp(8px,2.8vw,14px)}
   nav a{font-size:11px;letter-spacing:.07em}
 }
@@ -186,21 +194,27 @@ footer .logo{font-size:16px}
   <div class="inner">
     <a class="logo" href="#">off<span>topic</span></a>
     <nav aria-label="Sezioni">
-      <a href="#" data-nav="home">Foto</a>
-      <a href="#archivio" data-nav="archivio">Archivio</a>
+      <a href="#storie" data-nav="home">Storie</a>
       <a href="#video" data-nav="video" id="nav-video" hidden>Video</a>
-      <a href="#storie" data-nav="storie">Storie</a>
       <a href="#info" data-nav="info">Info</a>
+      <a href="#archivio" data-nav="archivio">Archivio</a>
     </nav>
   </div>
 </header>
 
 <main>
-  <!-- FOTO: copertina + elenco delle serie -->
+  <!-- HOME: foto che scorrono + elenco delle storie -->
   <section class="view" id="v-home">
-    <div class="wrap"><div class="inner">
-      <div class="cover" id="cover"></div>
-      <div class="section-head"><h2>Serie</h2><span class="count" id="count"></span></div>
+    <div class="hero" id="hero" role="region" aria-roledescription="carosello" aria-label="Foto in apertura">
+      <div class="slides" id="slides" tabindex="0"></div>
+      <div class="hero-text wrap"><div class="inner">
+        <h1>off<em>topic</em></h1>
+        <div class="hero-riga"><span class="place" id="hero-luogo"></span>
+          <span class="hero-ctl"><button type="button" id="h-pausa" aria-label="Ferma lo scorrimento">❚❚</button><button type="button" id="h-prev" aria-label="Foto precedente">←</button><span id="hero-pos"></span><button type="button" id="h-next" aria-label="Foto successiva">→</button></span></div>
+      </div></div>
+    </div>
+    <div class="wrap" id="storie-qui"><div class="inner">
+      <div class="section-head" style="border-top:0;padding-top:clamp(56px,9vw,120px)"><h2>Storie</h2><span class="count" id="count"></span></div>
       <div class="series" id="series"></div>
     </div></div>
   </section>
@@ -209,7 +223,7 @@ footer .logo{font-size:16px}
   <section class="view" id="v-serie" hidden>
     <div class="wrap"><div class="inner">
       <div class="serie-head" id="serie-head"></div>
-      <div class="grid" id="feed"></div>
+      <div id="feed"></div>
       <div class="next" id="next"></div>
     </div></div>
   </section>
@@ -218,8 +232,7 @@ footer .logo{font-size:16px}
   <section class="view" id="v-archivio" hidden>
     <div class="wrap"><div class="inner">
       <div class="section-head" style="border-top:0;padding-top:40px"><h2>Archivio</h2><span class="count" id="count2"></span></div>
-      <div class="chips" id="chips" role="group" aria-label="Filtra per serie"></div>
-      <div class="grid" id="grid"></div>
+      <div id="grid" style="padding-block:24px 48px"></div>
     </div></div>
   </section>
 
@@ -231,21 +244,6 @@ footer .logo{font-size:16px}
     </div></div>
   </section>
 
-  <!-- STORIE: sezione di esempio, per mostrare dove andranno i testi -->
-  <section class="view" id="v-storie" hidden>
-    <div class="wrap"><div class="inner">
-      <div class="section-head" style="border-top:0;padding-top:40px"><h2>Storie</h2><span class="count">0 storie</span></div>
-      <article class="stories">
-        <img src="img/p005.jpg" alt="Creste di montagna in controluce su un cielo arancione">
-        <div>
-          <span class="kicker">In arrivo</span>
-          <h3>Alcune foto hanno una storia. Prima o poi la racconteremo.</h3>
-          <p>Qui usciranno, ogni tanto, dei racconti più lunghi: un viaggio, un posto, una giornata. Intanto le foto sono nelle serie.</p>
-          <p><a href="#">Guarda le serie →</a></p>
-        </div>
-      </article>
-    </div></div>
-  </section>
   <!-- INFO -->
   <section class="view" id="v-info" hidden>
     <div class="wrap"><div class="inner">
@@ -291,7 +289,7 @@ footer .logo{font-size:16px}
    L'ordine delle foto nel file è l'ordine sul sito. tolta:true = nascosta. */
 const leggi = f => fetch(f, {cache:"no-cache"}).then(r => { if (!r.ok) throw new Error(f + " " + r.status); return r.json(); });
 /* i video stanno in video.json; se manca o è rotto, il resto del sito funziona lo stesso */
-const [DATI, DATI_VIDEO] = await Promise.all([leggi("foto.json"), leggi("video.json").catch(() => ({}))]);
+const [DATI, DATI_VIDEO, STORIE] = await Promise.all([leggi("foto.json"), ...["video.json","storie.json"].map(f => leggi(f).catch(() => ({})))]);
 const VIDEO = (DATI_VIDEO.video || []).filter(v => /^[\w-]{11}$/.test(v.id));
 const visibili = DATI.foto.filter(p => !p.tolta);
 const SERIES = DATI.serie.filter(s => visibili.some(p => p.serie === s.id));
@@ -300,32 +298,66 @@ const esc = t => t.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'
 const pad = n => "N° " + String(n).padStart(3,"0");
 const MESI=["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
 const quando = p => p.data ? MESI[+p.data.slice(5,7)-1]+" "+p.data.slice(0,4) : "";
-const place = p => p.luogo ? `<span class="place">${esc(p.luogo)}</span>` : `<span class="place">${quando(p) || "&nbsp;"}</span>`;
-/* animali e fiori: nome italiano e latino, poi il luogo se c'è */
-const nome = p => p.specie ? `<span class="place specie">${esc(p.specie)}${p.latino ? ` <i lang="la">${esc(p.latino)}</i>` : ""}${p.luogo ? " · " + esc(p.luogo) : ""}</span>` : place(p);
-const altOf = p => (p.specie ? p.specie + ", " : "") + SERIES.find(s=>s.id===p.serie).titolo + ", fotografia " + pad(p.n);
+/* didascalia: specie e nome latino se ci sono, poi il luogo; se non c'è niente, mese e anno */
+const place = p => (p.specie ? `<span class="specie">${esc(p.specie)}</span>` : "") + (p.latino ? `<span class="place" lang="la">${esc(p.latino)}</span>` : "")
+  + (p.luogo ? `<span class="${p.latino ? "when" : "place"}">${esc(p.luogo)}</span>` : "") || `<span class="place">${quando(p) || "&nbsp;"}</span>`;
+const altOf = p => esc(p.specie || SERIES.find(s=>s.id===p.serie).titolo) + ", fotografia " + pad(p.n);
 const inSerie = id => PHOTOS.filter(p => p.serie === id);
 /* se la copertina scelta non è più nella serie, si usa la prima foto */
 const coverDi = s => { const l = inSerie(s.id); return (l.find(p => p.file === s.cover) || l[0]).file; };
 const foto = n => n === 1 ? "1 foto" : n + " foto";
 
-const cover = PHOTOS.find(p=>p.file===DATI.copertina) || PHOTOS[0];
-document.getElementById("cover").innerHTML = `
-  <figure><img src="img/${cover.file}.jpg" srcset="img/${cover.file}.jpg 1600w, img/${cover.file}-xl.jpg 2560w" sizes="(min-width: 760px) 50vw, 100vw" alt="${altOf(cover)}"></figure>
-  <div class="cover-text">
-    <span class="kicker">${PHOTOS.length} fotografie · ${SERIES.length} serie</span>
-    <h1>off<em>topic</em></h1>
-    <p>Luoghi e luce. Una foto alla volta, senza spiegazioni.</p>
-    <div class="rule"></div>
-    <div class="cap"><span class="num">${pad(cover.n)}</span>${place(cover)}</div>
-  </div>`;
+/* sotto-storie (storie.json): ogni foto va nella prima che la accetta, le altre restano in fondo senza titolo */
+function capitoli(id){
+  const resto = new Set(inSerie(id)), out = [];
+  for (const g of STORIE.sotto?.[id] || []) {
+    const l = [...resto].filter(p => g.foto?.includes(p.file) || g.luoghi?.includes(p.luogo));
+    l.forEach(p => resto.delete(p)); if (l.length) out.push({...g, l});
+  }
+  if (resto.size) out.push({id:"altre", titolo:out.length ? "Altre" : "", l:[...resto]});
+  return out;
+}
+const inOrdine = id => capitoli(id).flatMap(c => c.l);
+
+/* apertura: prima la copertina scelta in gestione, poi le foto di storie.json */
+const SLIDES = [{file:DATI.copertina, pos:STORIE.pos?.[DATI.copertina]}, ...(STORIE.apertura || []).filter(a => a.file !== DATI.copertina)]
+  .filter(a => PHOTOS.some(p => p.file === a.file));
+if (!SLIDES.length) SLIDES.push({file:PHOTOS[0].file});
+const stretto = matchMedia("(max-aspect-ratio:4/5)"), slides = document.getElementById("slides");
+const fotoDi = a => PHOTOS.find(p => p.file === (stretto.matches && a.telefono || a.file)) || PHOTOS.find(p => p.file === a.file);
+let hI = 0, hTimer = 0;
+const fermo = matchMedia("(prefers-reduced-motion:reduce)");
+function heroDisegna(){
+  slides.innerHTML = SLIDES.map((a,i) => { const p = fotoDi(a), alt = p.file !== a.file;
+    return `<figure class="slide"><img src="img/${p.file}.jpg" srcset="img/${p.file}.jpg ${p.o==="p"?1067:1600}w, img/${p.file}-xl.jpg ${p.o==="p"?1707:2560}w" sizes="${p.o==="p" ? "max(100vw, 67vh)" : "max(100vw, 150vh)"}" style="--pos:${alt ? "50% 75%" : a.pos || "50% 50%"}" alt="${altOf(p)}"${i ? ' loading="lazy"' : ' fetchpriority="high"'}></figure>`; }).join("");
+  slides.scrollLeft = hI * slides.clientWidth; heroTesto();
+}
+function heroTesto(){
+  const p = fotoDi(SLIDES[hI]);
+  document.getElementById("hero-luogo").innerHTML = esc(p.specie || p.luogo) || quando(p);
+  document.getElementById("hero-pos").textContent = `${hI+1} / ${SLIDES.length}`;
+}
+function heroVai(i){ hI = (i + SLIDES.length) % SLIDES.length; slides.scrollTo({left:hI * slides.clientWidth, behavior:fermo.matches ? "auto" : "smooth"}); heroTesto(); }
+function heroAuto(si){
+  clearInterval(hTimer); hTimer = si ? setInterval(() => { if (!document.hidden && !document.getElementById("v-home").hidden && scrollY < innerHeight/2 && lb.hidden) heroVai(hI+1); }, 6000) : 0;
+  const b = document.getElementById("h-pausa"); b.textContent = si ? "❚❚" : "▶"; b.setAttribute("aria-label", si ? "Ferma lo scorrimento" : "Fai scorrere le foto");
+}
+slides.addEventListener("scrollend", () => { if (!slides.clientWidth) return; hI = Math.round(slides.scrollLeft / slides.clientWidth); heroTesto(); });
+for (const ev of ["touchstart","wheel"]) slides.addEventListener(ev, e => { if (ev === "touchstart" || Math.abs(e.deltaX) > Math.abs(e.deltaY)) heroAuto(false); }, {passive:true});
+slides.addEventListener("keydown", e => { const d = {ArrowLeft:-1, ArrowRight:1}[e.key]; if (d) { e.preventDefault(); heroAuto(false); heroVai(hI+d); } });
+document.getElementById("h-prev").onclick = () => { heroAuto(false); heroVai(hI-1); };
+document.getElementById("h-next").onclick = () => { heroAuto(false); heroVai(hI+1); };
+document.getElementById("h-pausa").onclick = () => heroAuto(!hTimer);
+stretto.addEventListener("change", heroDisegna);
+addEventListener("resize", () => slides.scrollLeft = hI * slides.clientWidth);
 
 document.getElementById("series").innerHTML = SERIES.map((s,i) => `
   <a class="serie-card" href="#serie-${s.id}">
     <div class="ph"><img src="img/${coverDi(s)}.jpg" style="object-position:${s.pos||"50% 50%"}" alt="" loading="lazy"></div>
-    <div class="serie-meta"><span class="num">Serie ${String(i+1).padStart(2,"0")}</span><span class="when">${foto(inSerie(s.id).length)}</span></div>
+    <div class="serie-meta"><span class="num">Storia ${String(i+1).padStart(2,"0")}</span><span class="when">${foto(inSerie(s.id).length)}</span></div>
     <h3>${s.titolo}</h3>
-    <p>${s.sotto}</p>
+    <p>${s.sotto}</p>${capitoli(s.id).length > 1 ? `
+    <p class="dentro">${capitoli(s.id).filter(c => c.id !== "altre").map(c => esc(c.titolo)).join(" · ")}</p>` : ""}
   </a>`).join("");
 
 document.getElementById("count").textContent = PHOTOS.length + " fotografie";
@@ -334,35 +366,21 @@ document.getElementById("count2").textContent = PHOTOS.length + " fotografie";
 function showSerie(id){
   const i = SERIES.findIndex(s => s.id === id), s = SERIES[i];
   document.getElementById("serie-head").innerHTML = `
-    <a class="back" href="#">← Tutte le serie</a>
-    <span class="kicker">Serie ${String(i+1).padStart(2,"0")} · ${foto(inSerie(id).length)}</span>
+    <a class="back" href="#storie">← Tutte le storie</a>
+    <span class="kicker">Storia ${String(i+1).padStart(2,"0")} · ${foto(inSerie(id).length)}</span>
     <h2>${s.titolo}</h2><p>${s.sotto}</p>`;
-  document.getElementById("feed").innerHTML = thumbs(inSerie(id));
+  const cap = capitoli(id);
+  document.getElementById("feed").innerHTML = (cap.length > 1 ? `<div class="indice" role="group" aria-label="Sotto-storie">${cap.map(c => `<button type="button" data-cap="${c.id}">${esc(c.titolo)}<small>${c.l.length}</small></button>`).join("")}</div>` : "")
+    + cap.map(c => `<section class="capitolo" id="cap-${c.id}">${c.titolo ? `<h3>${esc(c.titolo)}<small>${c.l.length}</small></h3>` : ""}<div class="grid">${thumbs(c.l)}</div></section>`).join("");
   const nx = SERIES[(i+1) % SERIES.length];
-  document.getElementById("next").innerHTML = `<a class="back" href="#">← Tutte le serie</a><a href="#serie-${nx.id}">${nx.titolo} →</a>`;
+  document.getElementById("next").innerHTML = `<a class="back" href="#storie">← Tutte le storie</a><a href="#serie-${nx.id}">${nx.titolo} →</a>`;
 }
 
 /* griglia di miniature, usata sia nell'archivio sia dentro le serie */
 const thumbs = list => list.map(p => `
     <a href="#serie-${p.serie}" data-open="${p.file}"><img src="img/${p.file}-s.jpg" alt="${altOf(p)}" loading="lazy"><span class="tag">${pad(p.n)}</span></a>`).join("");
-let filtro = "tutte";
-const filtrate = () => filtro==="tutte" ? PHOTOS : inSerie(filtro);
-function drawGrid(){
-  document.getElementById("chips").innerHTML = [{id:"tutte",titolo:"Tutte"}, ...SERIES].map(s =>
-    `<button type="button" id="chip-${s.id}" data-f="${s.id}" aria-pressed="${s.id===filtro}">${s.titolo}</button>`).join("");
-  document.getElementById("grid").innerHTML = thumbs(filtrate());
-}
-document.getElementById("chips").addEventListener("click", e => { const b=e.target.closest("button"); if(b){ filtro=b.dataset.f; drawGrid(); } });
-drawGrid();
-
-/* allinea la didascalia alla larghezza reale della foto verticale */
-function fitCaptions(){
-  document.querySelectorAll(".plate.p").forEach(f=>{
-    const img=f.querySelector("img"); if(img.complete) f.style.setProperty("--w", img.getBoundingClientRect().width+"px");
-    else img.addEventListener("load",fitCaptions,{once:true});
-  });
-}
-addEventListener("resize",fitCaptions);
+document.getElementById("grid").innerHTML = SERIES.map(s => `<section class="fascia"><h3><a href="#serie-${s.id}">${s.titolo}</a><small>${foto(inSerie(s.id).length)}</small></h3><div class="provini">${inOrdine(s.id).map(p =>
+  `<a href="#archivio" data-open="${p.file}"><img src="img/${p.file}-s.jpg" alt="${altOf(p)}" loading="lazy"></a>`).join("")}</div></section>`).join("");
 
 /* video: YouTube si carica solo quando si preme play, e il video resta dentro il sito */
 const infoVideo = v => [v.luogo && esc(v.luogo), v.dettagli && `<span class="dett">${esc(v.dettagli)}</span>`, quando(v)].filter(Boolean).join(" · ");
@@ -410,35 +428,55 @@ function applyColors(s){
   if (s) { r.setProperty("--line", `color-mix(in srgb, ${s.fg} 16%, ${s.bg})`); r.setProperty("--surface", `color-mix(in srgb, ${s.fg} 8%, ${s.bg})`); r.setProperty("--lb", `color-mix(in srgb, ${s.accent} 18%, #0e0d0c)`); }
   else { r.removeProperty("--line"); r.removeProperty("--surface"); r.removeProperty("--lb"); }
 }
+/* in home lo sfondo passa dal nero al bianco scorrendo; il testo cambia quando serve per restare leggibile */
+const mix = (a,b,t) => a.map((x,i) => Math.round(x + (b[i]-x)*t)), rgb = c => `rgb(${c})`;
+const NERO = [11,11,10], BIANCO = [246,244,240], CHIARO = [244,241,234], SCURO = [18,17,15];
+const lum = c => c.reduce((s,x,i) => { x /= 255; return s + [.2126,.7152,.0722][i] * (x <= .04045 ? x/12.92 : ((x+.055)/1.055)**2.4); }, 0);
+function sfumatura(){
+  document.body.classList.toggle("cima", scrollY < innerHeight - 90);
+  const qui = document.getElementById("series").getBoundingClientRect();
+  let k = Math.min(1, Math.max(0, (innerHeight*.5 - qui.top) / (qui.height - innerHeight*.5)));
+  k = k*k*(3-2*k);
+  const bg = mix(NERO, BIANCO, k), L = lum(bg), scuro = L < .18, fg = scuro ? CHIARO : SCURO;
+  const c = scuro ? (lum(fg)+.05)/(L+.05) : (L+.05)/(lum(fg)+.05);      /* contrasto: più è alto, più i testi secondari possono attenuarsi */
+  const att = Math.min(.42, Math.max(0, (c-5)/18)), r = document.documentElement.style;
+  r.setProperty("--bg", rgb(bg)); r.setProperty("--fg", rgb(fg)); r.setProperty("--muted", rgb(mix(fg, bg, att)));
+  r.setProperty("--accent", rgb(c < 9 ? fg : scuro ? [224,161,60] : [138,88,12])); r.setProperty("--line", rgb(mix(bg, fg, .2))); r.setProperty("--surface", rgb(mix(bg, fg, .08)));
+}
+let inAttesa = false;
+addEventListener("scroll", () => { if (inAttesa || !document.body.classList.contains("home")) return; inAttesa = true; requestAnimationFrame(() => { inAttesa = false; if (document.body.classList.contains("home")) sfumatura(); }); }, {passive:true});
+addEventListener("resize", () => document.body.classList.contains("home") && sfumatura());
+
 function route(){
   const h = location.hash.replace("#","");
   const box = document.getElementById("lb"); if (!box.hidden) { box.hidden = true; document.body.style.overflow = ""; }
   vbClose();
-  const views = {home:"v-home", serie:"v-serie", archivio:"v-archivio", video:"v-video", storie:"v-storie", info:"v-info"};
+  const views = {home:"v-home", serie:"v-serie", archivio:"v-archivio", video:"v-video", info:"v-info"};
   let v = "home";
-  if (h.startsWith("serie-") && SERIES.some(s => "serie-"+s.id === h)) { v = "serie"; showSerie(h.slice(6)); }
+  const [hs, hc] = h.split("--"), serie = SERIES.find(s => "serie-"+s.id === hs); /* #serie-fuori-quota--londra apre direttamente la sotto-storia */
+  if (serie) { v = "serie"; showSerie(serie.id); }
   else if (views[h] && (h !== "video" || VIDEO.length)) v = h;
   for (const k in views) document.getElementById(views[k]).hidden = (k!==v);
-  applyColors(v==="serie" ? SERIES.find(s=>"serie-"+s.id===h) : null);
+  applyColors(serie || null);
+  document.body.classList.toggle("home", v==="home"); document.body.classList.remove("cima");
   const nav = v === "serie" ? "home" : v;
   document.querySelectorAll("[data-nav]").forEach(a=>{ if(a.dataset.nav===nav) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
-  fitCaptions();
   window.scrollTo(0,0);
+  if (v === "home") { slides.scrollLeft = hI * slides.clientWidth; if (h === "storie") document.getElementById("storie-qui").scrollIntoView(); sfumatura(); }
+  if (serie && hc) document.getElementById("cap-"+hc)?.scrollIntoView();
 }
-addEventListener("hashchange",route);
-route();
 
-/* schermo intero: scorre dentro la serie aperta, o dentro il filtro dell'archivio */
-let lbList = [], lbI = 0;
+/* schermo intero: scorre dentro la storia aperta, o dentro tutte le foto */
+let lbList = [], lbI = 0, lbDa = null;
 const lb = document.getElementById("lb");
 function lbShow(){
   const p = lbList[lbI];
-  const im = document.getElementById("lb-img"); im.src = `img/${p.file}${(innerWidth*(devicePixelRatio||1))>1700 ? "-xl" : ""}.jpg`; im.alt = altOf(p);
+  const im = document.getElementById("lb-img"); im.src = `img/${p.file}${(innerWidth*(devicePixelRatio||1))>1700 ? "-xl" : ""}.jpg`; im.alt = (p.specie || "Fotografia") + " " + pad(p.n);
   document.getElementById("lb-pos").textContent = `${lbI+1} / ${lbList.length}`;
-  document.getElementById("lb-cap").innerHTML = `<span class="cap-left"><span class="num">${pad(p.n)}</span>${nome(p)}</span><span class="when">${p.specie || p.luogo ? quando(p) : ""}</span>`;
+  document.getElementById("lb-cap").innerHTML = `<span class="cap-left"><span class="num">${pad(p.n)}</span>${place(p)}</span><span class="when">${p.luogo || p.specie ? quando(p) : ""}</span>`;
 }
 function lbOpen(list, file){ lbList = list; lbI = Math.max(0, list.findIndex(p=>p.file===file)); lbShow(); lb.hidden = false; document.body.style.overflow="hidden"; document.getElementById("lb-close").focus(); }
-function lbClose(){ lb.hidden = true; document.body.style.overflow=""; }
+function lbClose(){ lb.hidden = true; lbDa?.focus({preventScroll:true}); document.body.style.overflow=""; }
 function lbStep(d){ lbI = (lbI + d + lbList.length) % lbList.length; lbShow(); }
 document.getElementById("lb-close").onclick = lbClose;
 document.getElementById("lb-prev").onclick = () => lbStep(-1);
@@ -449,12 +487,18 @@ document.getElementById("lb-stage").addEventListener("touchstart", e => x0 = e.t
 document.getElementById("lb-stage").addEventListener("touchend", e => { if (x0===null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx)>40) lbStep(dx<0?1:-1); x0=null; });
 document.getElementById("feed").addEventListener("click", e => {
   const a = e.target.closest("[data-open]"); if (!a) return; e.preventDefault();
-  lbOpen(inSerie(location.hash.slice(7)), a.dataset.open);
+  lbDa = a; lbOpen(inOrdine(location.hash.slice(7).split("--")[0]), a.dataset.open);
+});
+document.getElementById("feed").addEventListener("click", e => {
+  const b = e.target.closest("[data-cap]"); if (b) document.getElementById("cap-"+b.dataset.cap).scrollIntoView({behavior:fermo.matches ? "auto" : "smooth"});
 });
 document.getElementById("grid").addEventListener("click", e => {
   const a = e.target.closest("[data-open]"); if (!a) return; e.preventDefault();
-  lbOpen(filtrate(), a.dataset.open);
+  lbDa = a; lbOpen(SERIES.flatMap(s => inOrdine(s.id)), a.dataset.open);
 });
+
+addEventListener("hashchange", route);
+route(); heroDisegna(); heroAuto(!fermo.matches);
 </script>
 
 </body>
