@@ -1,0 +1,49 @@
+{
+  "_nota": "apertura: foto che scorrono in cima, dopo la copertina di foto.json (telefono = foto verticale da usare al suo posto sul telefono, pos = punto da tenere visibile). sotto: sotto-storie di ogni serie; una foto ci entra se il suo luogo è in luoghi o il suo file è in foto. Quelle che non entrano in nessuna vanno in fondo. L'ordine dentro ogni sotto-storia resta quello di foto.json.",
+  "pos": {"p104": "50% 60%"},
+  "apertura": [
+    {"file": "p128", "pos": "52% 70%"},
+    {"file": "p038", "telefono": "p034", "pos": "50% 85%"},
+    {"file": "p030", "pos": "68% 55%"},
+    {"file": "p106", "pos": "44% 60%"},
+    {"file": "p043", "telefono": "p042", "pos": "50% 75%"}
+  ],
+  "sotto": {
+    "quota": [
+      {"id": "cime", "titolo": "Cime", "foto": ["p138", "p025", "p112", "p231", "p230", "p002", "p182", "p229", "p099", "p199", "p225", "p202", "p178", "p227", "p189", "p010", "p159", "p155", "p076", "p153"]},
+      {"id": "ultima-luce", "titolo": "Ultima luce", "foto": ["p034", "p095", "p038", "p036", "p110"]},
+      {"id": "boschi-e-laghi", "titolo": "Boschi e laghi", "foto": ["p000", "p176", "p188", "p180", "p192", "p191", "p201"]},
+      {"id": "orizzonti", "titolo": "Orizzonti", "foto": ["p012", "p018", "p019", "p198", "p008", "p214"]},
+      {"id": "rifugi", "titolo": "Rifugi", "foto": ["p011", "p221", "p216", "p223"]}
+    ],
+    "selvatico": [
+      {"id": "a-quattro-zampe", "titolo": "A quattro zampe", "foto": ["p154", "p160", "p071", "p139", "p072", "p105", "p106", "p077", "p107", "p141", "p075", "p066", "p044", "p079"]},
+      {"id": "in-volo", "titolo": "In volo", "foto": ["p078", "p108", "p125", "p127", "p126", "p164", "p161", "p056", "p070", "p091", "p088", "p053", "p163", "p057", "p015", "p055", "p020"]},
+      {"id": "tra-i-rami", "titolo": "Tra i rami", "foto": ["p186", "p059", "p234", "p063", "p065", "p219", "p049", "p060", "p061", "p051", "p124", "p162"]},
+      {"id": "acqua-e-canneto", "titolo": "Acqua e canneto", "foto": ["p213", "p067", "p054", "p064", "p133", "p150", "p073"]},
+      {"id": "su-un-sasso", "titolo": "Su un sasso", "foto": ["p235", "p232", "p165", "p147", "p146", "p074", "p169", "p062", "p140"]}
+    ],
+    "bianco": [
+      {"id": "montagne", "titolo": "Montagne", "foto": ["p045", "p042", "p043", "p040"]},
+      {"id": "ermellino", "titolo": "L'ermellino", "foto": ["p114", "p121", "p113", "p115", "p122", "p119", "p120"]},
+      {"id": "camosci", "titolo": "Camosci", "foto": ["p130", "p128"]}
+    ],
+    "da-vicino": [
+      {"id": "fiori", "titolo": "Fiori", "foto": ["p195", "p026", "p069", "p156", "p158", "p085", "p137", "p068", "p220", "p100", "p102", "p086", "p224", "p134", "p081", "p084", "p151", "p222", "p226", "p228", "p058"]},
+      {"id": "insetti", "titolo": "Insetti", "foto": ["p092", "p094", "p093", "p203", "p149"]}
+    ],
+    "sud": [
+      {"id": "mare", "titolo": "Mare", "foto": ["p030", "p028", "p029", "p236", "p246", "p248", "p247", "p239"]},
+      {"id": "alberi-e-palme", "titolo": "Alberi e palme", "foto": ["p052", "p047", "p016", "p014", "p048", "p039", "p050", "p242", "p237", "p245"]},
+      {"id": "muri", "titolo": "Muri e campanili", "foto": ["p013", "p017", "p037", "p243", "p241"]},
+      {"id": "colline", "titolo": "Colline", "foto": ["p244", "p238", "p240"]}
+    ],
+    "fuori-quota": [
+      {"id": "londra", "titolo": "Londra", "luoghi": ["Londra"], "foto": ["p210", "p179", "p200", "p197", "p190", "p193", "p187", "p204", "p208", "p205", "p209", "p175", "p183"]},
+      {"id": "parigi", "titolo": "Parigi", "luoghi": ["Parigi"]},
+      {"id": "alsazia-e-basilea", "titolo": "Alsazia e Basilea", "luoghi": ["Alsazia", "Colmar", "Strasburgo", "Basilea"]},
+      {"id": "vienna", "titolo": "Vienna", "luoghi": ["Vienna"]},
+      {"id": "italia", "titolo": "Italia", "luoghi": ["Roma", "Venezia", "Tivoli", "Giardino di Ninfa"]}
+    ]
+  }
+}
